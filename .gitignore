@@ -1,0 +1,11 @@
+# Transient local files; the static site and generated local JS adapters ARE tracked.
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*.tmp

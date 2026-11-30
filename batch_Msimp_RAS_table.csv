@@ -1,0 +1,13 @@
+agents,method,t_SOC_s,t_MKS_s,N_it,t_calc_ms,status
+3,PSIPP,24.94,11.29,3,0.07,completed
+3,PSIPP/CTC,24.94,11.28,3,0.04,completed
+3,PSIPP+,24.09,9.33,15,0.37,completed
+3,CCBS,24.09,9.33,55,1.28,completed
+4,PSIPP,n/a,n/a,4,0.1,no_solution
+4,PSIPP/CTC,n/a,n/a,4,n/a,no_solution
+4,PSIPP+,41.59,13.69,64,1.94,completed
+4,CCBS,40.82,13.54,5792,250.0,completed
+5,PSIPP,n/a,n/a,5,0.21,no_solution
+5,PSIPP/CTC,n/a,n/a,5,n/a,no_solution
+5,PSIPP+,54.89,13.68,325,28.45,completed
+5,CCBS,53.37,13.54,22445,476.1,completed

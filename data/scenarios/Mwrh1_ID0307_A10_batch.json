@@ -1,0 +1,160 @@
+{
+  "formatVersion": "mapf-scenario-0.1",
+  "id": "Mwrh1_ID0307_A10_batch",
+  "type": "batch_mapf",
+  "mapId": "Mwrh1",
+  "agents": [
+    {
+      "id": 1,
+      "startNode": 28,
+      "goalNode": 1,
+      "start": {
+        "road": -30,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 2,
+      "startNode": 9,
+      "goalNode": 3,
+      "start": {
+        "road": -32,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 3,
+      "startNode": 18,
+      "goalNode": 16,
+      "start": {
+        "road": 16,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 4,
+      "startNode": 24,
+      "goalNode": 15,
+      "start": {
+        "road": -25,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 5,
+      "startNode": 26,
+      "goalNode": 19,
+      "start": {
+        "road": -28,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 6,
+      "startNode": 29,
+      "goalNode": 5,
+      "start": {
+        "road": -31,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 7,
+      "startNode": 25,
+      "goalNode": 33,
+      "start": {
+        "road": -27,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 8,
+      "startNode": 27,
+      "goalNode": 6,
+      "start": {
+        "road": -29,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 9,
+      "startNode": 32,
+      "goalNode": 13,
+      "start": {
+        "road": 34,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 10,
+      "startNode": 23,
+      "goalNode": 17,
+      "start": {
+        "road": -3,
+        "loc": 0.0
+      }
+    }
+  ],
+  "assignments": [
+    {
+      "agent": 1,
+      "startNode": 28,
+      "goalNode": 1
+    },
+    {
+      "agent": 2,
+      "startNode": 9,
+      "goalNode": 3
+    },
+    {
+      "agent": 3,
+      "startNode": 18,
+      "goalNode": 16
+    },
+    {
+      "agent": 4,
+      "startNode": 24,
+      "goalNode": 15
+    },
+    {
+      "agent": 5,
+      "startNode": 26,
+      "goalNode": 19
+    },
+    {
+      "agent": 6,
+      "startNode": 29,
+      "goalNode": 5
+    },
+    {
+      "agent": 7,
+      "startNode": 25,
+      "goalNode": 33
+    },
+    {
+      "agent": 8,
+      "startNode": 27,
+      "goalNode": 6
+    },
+    {
+      "agent": 9,
+      "startNode": 32,
+      "goalNode": 13
+    },
+    {
+      "agent": 10,
+      "startNode": 23,
+      "goalNode": 17
+    }
+  ],
+  "tasks": [],
+  "disturbances": [],
+  "vehicle": {
+    "halfLength": 0.24,
+    "halfWidth": 0.12,
+    "fullLength": 0.48,
+    "fullWidth": 0.24,
+    "unit": "m"
+  },
+  "description": "Original batch scenario 307 from Mwrh1; fixed start/goal pairs. All methods visualized on the same supplied roadmap JSON. Any differences in CCBS GraphML topology are not represented as additional viewer maps."
+}

@@ -1,0 +1,118 @@
+{
+  "formatVersion": "mapf-scenario-0.1",
+  "id": "Mwrh1_ID0200_A7_batch",
+  "type": "batch_mapf",
+  "mapId": "Mwrh1",
+  "agents": [
+    {
+      "id": 1,
+      "startNode": 23,
+      "goalNode": 16,
+      "start": {
+        "road": 25,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 2,
+      "startNode": 24,
+      "goalNode": 2,
+      "start": {
+        "road": 27,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 3,
+      "startNode": 28,
+      "goalNode": 29,
+      "start": {
+        "road": 31,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 4,
+      "startNode": 32,
+      "goalNode": 30,
+      "start": {
+        "road": 34,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 5,
+      "startNode": 9,
+      "goalNode": 17,
+      "start": {
+        "road": 11,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 6,
+      "startNode": 18,
+      "goalNode": 34,
+      "start": {
+        "road": -15,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 7,
+      "startNode": 25,
+      "goalNode": 27,
+      "start": {
+        "road": 28,
+        "loc": 0.0
+      }
+    }
+  ],
+  "assignments": [
+    {
+      "agent": 1,
+      "startNode": 23,
+      "goalNode": 16
+    },
+    {
+      "agent": 2,
+      "startNode": 24,
+      "goalNode": 2
+    },
+    {
+      "agent": 3,
+      "startNode": 28,
+      "goalNode": 29
+    },
+    {
+      "agent": 4,
+      "startNode": 32,
+      "goalNode": 30
+    },
+    {
+      "agent": 5,
+      "startNode": 9,
+      "goalNode": 17
+    },
+    {
+      "agent": 6,
+      "startNode": 18,
+      "goalNode": 34
+    },
+    {
+      "agent": 7,
+      "startNode": 25,
+      "goalNode": 27
+    }
+  ],
+  "tasks": [],
+  "disturbances": [],
+  "vehicle": {
+    "halfLength": 0.24,
+    "halfWidth": 0.12,
+    "fullLength": 0.48,
+    "fullWidth": 0.24,
+    "unit": "m"
+  },
+  "description": "Original batch scenario 200 from Mwrh1; fixed start/goal pairs. All methods visualized on the same supplied roadmap JSON. Any differences in CCBS GraphML topology are not represented as additional viewer maps."
+}

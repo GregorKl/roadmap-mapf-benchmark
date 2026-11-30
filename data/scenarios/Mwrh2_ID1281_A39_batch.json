@@ -1,0 +1,566 @@
+{
+  "formatVersion": "mapf-scenario-0.1",
+  "id": "Mwrh2_ID1281_A39_batch",
+  "type": "batch_mapf",
+  "mapId": "Mwrh2",
+  "agents": [
+    {
+      "id": 1,
+      "startNode": 183,
+      "goalNode": 199,
+      "start": {
+        "road": -179,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 2,
+      "startNode": 127,
+      "goalNode": 19,
+      "start": {
+        "road": -151,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 3,
+      "startNode": 169,
+      "goalNode": 165,
+      "start": {
+        "road": -172,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 4,
+      "startNode": 105,
+      "goalNode": 205,
+      "start": {
+        "road": -140,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 5,
+      "startNode": 117,
+      "goalNode": 125,
+      "start": {
+        "road": -146,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 6,
+      "startNode": 123,
+      "goalNode": 51,
+      "start": {
+        "road": -149,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 7,
+      "startNode": 15,
+      "goalNode": 161,
+      "start": {
+        "road": -95,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 8,
+      "startNode": 215,
+      "goalNode": 109,
+      "start": {
+        "road": -195,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 9,
+      "startNode": 167,
+      "goalNode": 1,
+      "start": {
+        "road": -171,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 10,
+      "startNode": 79,
+      "goalNode": 203,
+      "start": {
+        "road": -127,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 11,
+      "startNode": 119,
+      "goalNode": 159,
+      "start": {
+        "road": -147,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 12,
+      "startNode": 151,
+      "goalNode": 133,
+      "start": {
+        "road": -163,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 13,
+      "startNode": 5,
+      "goalNode": 69,
+      "start": {
+        "road": -90,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 14,
+      "startNode": 207,
+      "goalNode": 67,
+      "start": {
+        "road": -191,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 15,
+      "startNode": 45,
+      "goalNode": 63,
+      "start": {
+        "road": -110,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 16,
+      "startNode": 181,
+      "goalNode": 149,
+      "start": {
+        "road": -178,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 17,
+      "startNode": 187,
+      "goalNode": 209,
+      "start": {
+        "road": -181,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 18,
+      "startNode": 65,
+      "goalNode": 59,
+      "start": {
+        "road": -120,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 19,
+      "startNode": 81,
+      "goalNode": 171,
+      "start": {
+        "road": -128,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 20,
+      "startNode": 193,
+      "goalNode": 31,
+      "start": {
+        "road": -184,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 21,
+      "startNode": 135,
+      "goalNode": 113,
+      "start": {
+        "road": -155,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 22,
+      "startNode": 143,
+      "goalNode": 211,
+      "start": {
+        "road": -159,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 23,
+      "startNode": 175,
+      "goalNode": 61,
+      "start": {
+        "road": -175,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 24,
+      "startNode": 11,
+      "goalNode": 163,
+      "start": {
+        "road": -93,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 25,
+      "startNode": 89,
+      "goalNode": 97,
+      "start": {
+        "road": -132,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 26,
+      "startNode": 93,
+      "goalNode": 177,
+      "start": {
+        "road": -134,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 27,
+      "startNode": 83,
+      "goalNode": 111,
+      "start": {
+        "road": -129,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 28,
+      "startNode": 87,
+      "goalNode": 179,
+      "start": {
+        "road": -131,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 29,
+      "startNode": 77,
+      "goalNode": 21,
+      "start": {
+        "road": -126,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 30,
+      "startNode": 107,
+      "goalNode": 17,
+      "start": {
+        "road": -141,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 31,
+      "startNode": 53,
+      "goalNode": 91,
+      "start": {
+        "road": -114,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 32,
+      "startNode": 27,
+      "goalNode": 7,
+      "start": {
+        "road": -101,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 33,
+      "startNode": 33,
+      "goalNode": 147,
+      "start": {
+        "road": -104,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 34,
+      "startNode": 173,
+      "goalNode": 213,
+      "start": {
+        "road": -174,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 35,
+      "startNode": 23,
+      "goalNode": 201,
+      "start": {
+        "road": -99,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 36,
+      "startNode": 115,
+      "goalNode": 121,
+      "start": {
+        "road": -145,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 37,
+      "startNode": 13,
+      "goalNode": 47,
+      "start": {
+        "road": -94,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 38,
+      "startNode": 137,
+      "goalNode": 195,
+      "start": {
+        "road": -156,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 39,
+      "startNode": 95,
+      "goalNode": 49,
+      "start": {
+        "road": -135,
+        "loc": 0.0
+      }
+    }
+  ],
+  "assignments": [
+    {
+      "agent": 1,
+      "startNode": 183,
+      "goalNode": 199
+    },
+    {
+      "agent": 2,
+      "startNode": 127,
+      "goalNode": 19
+    },
+    {
+      "agent": 3,
+      "startNode": 169,
+      "goalNode": 165
+    },
+    {
+      "agent": 4,
+      "startNode": 105,
+      "goalNode": 205
+    },
+    {
+      "agent": 5,
+      "startNode": 117,
+      "goalNode": 125
+    },
+    {
+      "agent": 6,
+      "startNode": 123,
+      "goalNode": 51
+    },
+    {
+      "agent": 7,
+      "startNode": 15,
+      "goalNode": 161
+    },
+    {
+      "agent": 8,
+      "startNode": 215,
+      "goalNode": 109
+    },
+    {
+      "agent": 9,
+      "startNode": 167,
+      "goalNode": 1
+    },
+    {
+      "agent": 10,
+      "startNode": 79,
+      "goalNode": 203
+    },
+    {
+      "agent": 11,
+      "startNode": 119,
+      "goalNode": 159
+    },
+    {
+      "agent": 12,
+      "startNode": 151,
+      "goalNode": 133
+    },
+    {
+      "agent": 13,
+      "startNode": 5,
+      "goalNode": 69
+    },
+    {
+      "agent": 14,
+      "startNode": 207,
+      "goalNode": 67
+    },
+    {
+      "agent": 15,
+      "startNode": 45,
+      "goalNode": 63
+    },
+    {
+      "agent": 16,
+      "startNode": 181,
+      "goalNode": 149
+    },
+    {
+      "agent": 17,
+      "startNode": 187,
+      "goalNode": 209
+    },
+    {
+      "agent": 18,
+      "startNode": 65,
+      "goalNode": 59
+    },
+    {
+      "agent": 19,
+      "startNode": 81,
+      "goalNode": 171
+    },
+    {
+      "agent": 20,
+      "startNode": 193,
+      "goalNode": 31
+    },
+    {
+      "agent": 21,
+      "startNode": 135,
+      "goalNode": 113
+    },
+    {
+      "agent": 22,
+      "startNode": 143,
+      "goalNode": 211
+    },
+    {
+      "agent": 23,
+      "startNode": 175,
+      "goalNode": 61
+    },
+    {
+      "agent": 24,
+      "startNode": 11,
+      "goalNode": 163
+    },
+    {
+      "agent": 25,
+      "startNode": 89,
+      "goalNode": 97
+    },
+    {
+      "agent": 26,
+      "startNode": 93,
+      "goalNode": 177
+    },
+    {
+      "agent": 27,
+      "startNode": 83,
+      "goalNode": 111
+    },
+    {
+      "agent": 28,
+      "startNode": 87,
+      "goalNode": 179
+    },
+    {
+      "agent": 29,
+      "startNode": 77,
+      "goalNode": 21
+    },
+    {
+      "agent": 30,
+      "startNode": 107,
+      "goalNode": 17
+    },
+    {
+      "agent": 31,
+      "startNode": 53,
+      "goalNode": 91
+    },
+    {
+      "agent": 32,
+      "startNode": 27,
+      "goalNode": 7
+    },
+    {
+      "agent": 33,
+      "startNode": 33,
+      "goalNode": 147
+    },
+    {
+      "agent": 34,
+      "startNode": 173,
+      "goalNode": 213
+    },
+    {
+      "agent": 35,
+      "startNode": 23,
+      "goalNode": 201
+    },
+    {
+      "agent": 36,
+      "startNode": 115,
+      "goalNode": 121
+    },
+    {
+      "agent": 37,
+      "startNode": 13,
+      "goalNode": 47
+    },
+    {
+      "agent": 38,
+      "startNode": 137,
+      "goalNode": 195
+    },
+    {
+      "agent": 39,
+      "startNode": 95,
+      "goalNode": 49
+    }
+  ],
+  "tasks": [],
+  "disturbances": [],
+  "vehicle": {
+    "halfLength": 0.24,
+    "halfWidth": 0.12,
+    "fullLength": 0.48,
+    "fullWidth": 0.24,
+    "unit": "m"
+  },
+  "description": "Original batch scenario 1281 from Mwrh2; fixed start/goal pairs. All methods visualized on the same supplied roadmap JSON. Any differences in CCBS GraphML topology are not represented as additional viewer maps."
+}

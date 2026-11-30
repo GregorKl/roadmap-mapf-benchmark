@@ -1,0 +1,11 @@
+agents,method,t_SOC_s,t_MKS_s,N_it,t_calc_ms,status,trajectory_source
+5,PSIPP,121.69,30.0,5,0.2,completed,source MAT
+5,PSIPP/CTC,121.31,30.0,5,0.11,completed,PSIPP proxy
+5,PSIPP+,121.31,31.66,325,14.71,completed,source MAT
+5,PSIPPL,128.57,35.69,16,0.66,completed,source MAT
+5,CCBS,121.31,31.66,551,54.34,completed,source MAT
+10,PSIPP,n/a,n/a,10,0.77,no_solution,source MAT
+10,PSIPP/CTC,n/a,n/a,10,n/a,no_solution,PSIPP proxy
+10,PSIPP+,268.97,36.83,9860000,670000,completed,source MAT
+10,PSIPPL,285.19,37.53,48,1.93,completed,source MAT
+10,CCBS,268.97,36.83,1000000,271000,completed,source MAT

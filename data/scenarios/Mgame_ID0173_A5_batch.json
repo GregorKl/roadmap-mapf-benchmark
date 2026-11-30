@@ -1,0 +1,90 @@
+{
+  "formatVersion": "mapf-scenario-0.1",
+  "id": "Mgame_ID0173_A5_batch",
+  "type": "batch_mapf",
+  "mapId": "Mgame",
+  "agents": [
+    {
+      "id": 1,
+      "startNode": 100,
+      "goalNode": 206,
+      "start": {
+        "road": -323,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 2,
+      "startNode": 231,
+      "goalNode": 222,
+      "start": {
+        "road": -104,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 3,
+      "startNode": 227,
+      "goalNode": 234,
+      "start": {
+        "road": -87,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 4,
+      "startNode": 56,
+      "goalNode": 237,
+      "start": {
+        "road": -327,
+        "loc": 0.0
+      }
+    },
+    {
+      "id": 5,
+      "startNode": 44,
+      "goalNode": 200,
+      "start": {
+        "road": -105,
+        "loc": 0.0
+      }
+    }
+  ],
+  "assignments": [
+    {
+      "agent": 1,
+      "startNode": 100,
+      "goalNode": 206
+    },
+    {
+      "agent": 2,
+      "startNode": 231,
+      "goalNode": 222
+    },
+    {
+      "agent": 3,
+      "startNode": 227,
+      "goalNode": 234
+    },
+    {
+      "agent": 4,
+      "startNode": 56,
+      "goalNode": 237
+    },
+    {
+      "agent": 5,
+      "startNode": 44,
+      "goalNode": 200
+    }
+  ],
+  "tasks": [],
+  "disturbances": [],
+  "vehicle": {
+    "halfLength": 0.72,
+    "halfWidth": 0.36,
+    "fullLength": 1.44,
+    "fullWidth": 0.72,
+    "unit": "m"
+  },
+  "description": "Original batch scenario 173 from Mgame; fixed start/goal pairs. All methods visualized on the same supplied roadmap JSON. Any differences in CCBS GraphML topology are not represented as additional viewer maps."
+}

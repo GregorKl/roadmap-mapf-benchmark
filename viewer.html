@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap MAPF — simulation viewer</title>
+<style>
+:root {font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; color:#172b3c;background:#edf2f6}
+*{box-sizing:border-box} body{margin:0} button,input,select{font:inherit} .page{max-width:1460px;padding:24px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:17px;flex-wrap:wrap}
+h1{font-size:23px;letter-spacing:-.7px;margin:0 0 5px} .muted{color:#5b6b7e} .sub{font-size:13px}
+.stats{display:flex;gap:8px;flex-wrap:wrap}.stat{background:#fff;border:1px solid #dae3e9;border-radius:10px;padding:9px 12px;min-width:102px}
+.stat b{display:block;font-size:17px}.stat span{font-size:11px;color:#607486}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:15px}
+.panel{background:#fff;border:1px solid #d8e2e9;border-radius:13px;box-shadow:0 2px 9px #1935510a;overflow:hidden}
+.maphead{padding:13px 17px;display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #e6edf2;align-items:center}
+.maphead strong{font-size:14px}.tiny{font-size:11px;color:#64778a}
+#map{display:block;width:100%;height:440px;background:#fbfcfd;cursor:crosshair}
+.controls{padding:12px 17px 14px;border-top:1px solid #e6edf2}
+.buttons{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:0 0 9px}
+button{border-radius:8px;border:1px solid #cbd8e2;background:#fff;padding:7px 11px;cursor:pointer;color:#243d50}
+button.primary{background:#1f597a;color:white;border-color:#1f597a;font-weight:650}
+button:hover{filter:brightness(.96)}input[type=range]{width:100%;accent-color:#1f597a;cursor:pointer}
+.timebar{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-variant-numeric:tabular-nums}
+.controls label{font-size:12px;display:flex;gap:5px;align-items:center}#partialLabel[hidden]{display:none!important}.controls select{border:1px solid #ccd7df;border-radius:7px;padding:6px}
+.side{padding:17px}.side h2{font-size:15px;margin:0 0 13px}.side .field{border-bottom:1px solid #eef1f3;padding:9px 0}
+.side .field small{display:block;color:#627487;font-size:11px;margin-bottom:3px}.side .field span{font-size:13px;font-weight:600}
+#states{display:block;width:100%;height:182px;cursor:crosshair;background:#fff;border-top:1px solid #e6edf2}
+.timelinehead{font-size:13px;padding:11px 16px 7px;font-weight:650}.note{font-size:12px;line-height:1.5;color:#617487;margin:10px 2px}
+.pill{display:inline-block;background:#e8f5ec;color:#157546;border-radius:20px;padding:4px 9px;font-size:11px}
+#agentPick{padding:7px;border:1px solid #ccd7df;border-radius:7px;width:100%}
+.legend{display:flex;gap:12px;flex-wrap:wrap;color:#65798a;font-size:11px;justify-content:flex-end}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
+@media(max-width:880px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}.side h2{grid-column:1/-1}#map{height:360px}}@media(max-width:500px){.page{padding:9px}h1{font-size:19px}#map{height:300px}.side{display:block}}
+.data-picker{display:flex;align-items:center;gap:11px;flex-wrap:wrap;padding:10px 14px;margin-bottom:13px;font-size:12px}
+.data-picker label{display:flex;gap:5px;align-items:center;color:#4c6576}.data-picker select{padding:7px 10px;border:1px solid #ccd7df;border-radius:7px;background:#fff;max-width:280px}.picker-spacer{flex:1 1 100%;height:0}#scenarioInfo{font-variant-numeric:tabular-nums}.data-picker input{max-width:205px;font-size:11px}
+.exportLink{font-size:11px;white-space:nowrap;color:#286887;font-weight:650}#loadStatus{color:#64778a;font-size:11px}.legend-line{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:4px 16px 10px;color:#576d7e;font-size:11px}
+.legend-line .key{display:inline-block;width:13px;height:7px;border-radius:2px;margin-right:4px;vertical-align:middle}
+#timelineMode{font-size:12px;max-width:130px;border:1px solid #d5dfe6;border-radius:5px;margin-left:8px;background:#fff}
+#eventList{font-size:12px;line-height:1.7;color:#425b70;max-height:150px;overflow:auto}#eventList div{border-bottom:1px solid #eef2f4;padding:3px 0}
+@media(max-width:680px){.data-picker{align-items:flex-start;flex-direction:column}.data-picker input{max-width:100%}}
+</style></head><body><div class="page">
+<header><div><div style="font-size:12px;margin-bottom:9px"><a href="index.html" style="color:#1f597a;text-decoration:none;font-weight:650">← Benchmark overview</a></div><h1>Roadmap MAPF <span style="font-weight:400;color:#607487">/ Simulation viewer</span></h1><div class="muted sub">Version 1.07 · Interactive results viewer</div></div><div class="stats" id="stats"></div></header>
+<div class="panel data-picker"><label><strong>Run:</strong> <select id="scenarioPick" aria-label="Choose a run"></select></label><span class="tiny" id="scenarioInfo"></span><button type="button" id="pairedRun" hidden>Compare with normal</button><a class="exportLink" id="runJsonLink" href="#" download hidden>Download run JSON ↓</a><a class="exportLink" id="viewRunJsonLink" href="#" target="_blank" rel="noopener" hidden>View run JSON ↗</a><div class="picker-spacer"></div><label>Map <input id="mapFile" type="file" accept=".json,application/json"></label><label>Scenario (optional) <input id="scenarioFile" type="file" accept=".json,application/json"></label><label>Result <input id="runFile" type="file" accept=".json,application/json"></label><button id="loadData">Load files</button><span id="loadStatus">Choose a catalog run or load your own files.</span></div>
+<div id="runWarning" class="note" role="status" hidden></div><div class="layout"><main><section class="panel"><div class="maphead"><div><strong>Roadmap and agent movement</strong><div class="tiny">Click an agent to inspect its active plan · Edge IDs follow the map direction (from → to); a negative ID denotes reverse travel</div></div><div class="legend"><span><i style="background:#1b769e"></i>Agent</span><span><i style="background:#d64949"></i>Failure</span><span><i style="background:#1c9a70"></i>Safe location</span><span><i style="background:#16865d"></i>P pickup</span><span><i style="background:#d17b32"></i>D delivery</span><span><i style="background:#8fa5b6"></i>Safety radius</span></div></div><canvas id="map"></canvas><div class="controls"><div class="buttons"><button id="play" class="primary">▶ Play</button><button id="restart">↺ Restart</button><button id="toFailure">⚡ Failure</button><label>Speed <select id="speed"><option value="1">1×</option><option value="2">2×</option><option value="5">5×</option><option value="10">10×</option></select></label><label><input type="checkbox" id="showPath" checked> Show plan</label><label id="partialLabel" hidden title="Failed batch attempts are not complete solutions"><input type="checkbox" id="showPartial"> Show partial paths</label><label><input type="checkbox" id="showTasks"> Pickup / delivery sites</label><label title="Shows pending pickups and completed deliveries when task-event times are recorded"><input type="checkbox" id="showPackages"> Package stacks</label><label><input type="checkbox" id="showNodeLabels"> Node IDs</label><label><input type="checkbox" id="showEdgeLabels"> Edge IDs</label><label><input type="checkbox" id="showSafety" checked> Safety circles</label></div><input type="range" id="seek" min="0" max="100" step="0.05" value="0"><div class="timebar"><span id="timeNow">0.0 s</span><span class="muted" id="endTime"></span></div></div><div class="timelinehead">Agent timeline <select id="timelineMode"><option value="plans">Tasks and payload</option><option value="states">States</option></select><span class="tiny" style="font-weight:400"> — click to jump in time</span></div>
+<canvas id="states"></canvas><div id="timelineLegend" class="legend-line"></div></section><div class="note" id="methodNote">Animation of planned paths.</div></main>
+<aside class="panel"><div class="side"><h2>Selected agent</h2><select id="agentPick"></select><div class="field"><small>Scenario</small><span id="scenarioDetails">—</span></div><div class="field"><small>Start position</small><span id="agentStart">—</span></div><div class="field"><small>Vehicle size / safety radius</small><span id="vehicleInfo">—</span></div><div class="field"><small>State</small><span id="agentState">—</span></div><div class="field"><small>Active plan</small><span id="activePlan">—</span></div><div class="field"><small>Plan start</small><span id="startPlan">—</span></div><div class="field"><small>Current edge</small><span id="roadNow">—</span></div><div class="field"><small>Plan destination</small><span id="goalPlan">—</span></div><div class="field"><small>Payload / waiting</small><span id="extraState">—</span></div><div class="field"><small>Last event</small><span id="eventNow">—</span></div><div class="field"><small>Agent pickups and deliveries</small><div id="eventList">—</div></div></div></aside></div>
+</div><script src="data/local/catalog.js"></script><script id="dataset" type="application/json">{}</script>
+<script>
+'use strict';
+// The same HTML works with compatible map.json, scenario.json and run.json.
+// On HTTP(S) it loads catalog entries, including their scenario when available. When opened by
+// double-click (file://), the embedded sample runs; the file pickers work offline.
+const el=id=>document.getElementById(id);
+const canvas=el('map'),ctx=canvas.getContext('2d'),tl=el('states'),tc=tl.getContext('2d');
+const colors=['#276cb1','#d87920','#7462c5','#21a190','#bb5e9b','#728c30','#4f9dbb','#c94d53','#ad7926','#2d7995'];
+let MAP={},RUN={},SCENARIO=null,M={},edges=new Map(),VEHICLE={},VEHICLE_RADIUS=0,SAFETY_RADIUS=0,TIME_UNIT='s',SOURCE_STEP_SECONDS=1;
+let plansByAgent=new Map(),statesByAgent=new Map(),eventsByAgent=new Map(),EVENTS=[],failed=new Map(),uncertainSince=new Map();
+let STNAME={},stateColors={},stateLegend={},sampleEnd=1;
+let now=0,playing=false,selected=9,lastFrame=null;
+let W=0,H=0,TLW=0,TLH=0,projection=null,mapScale=1,bounds=null,agentIds=[];
+function isBatchRun(){return SCENARIO?.type==='batch_mapf'}
+function formatMakespan(value){return value==='Infinity'||value===Infinity?'∞':value===null||value===undefined?'—':Number.isFinite(Number(value))?Number(value).toFixed(1):'—'}
+function initialize(data){
+  if(!data || !data.map || !Array.isArray(data.map.worlds) || !data.map.worlds[0] || !Array.isArray(data.map.worlds[0].edges))throw new Error('Invalid map.json (missing worlds[0].edges).');
+  if(!data.run || !Array.isArray(data.run.plans))throw new Error('Invalid run.json (missing plans).');
+  // Do not mutate current data until the minimal structure checks pass.
+  let ids=new Set(data.map.worlds[0].edges.map(e=>Number(e.id)));
+  for(const p of data.run.plans){if(!Array.isArray(p.timePlan) || !ids.has(Math.abs(Number(p.startRoad))) || p.timePlan.some(row=>!ids.has(Math.abs(Number(row[1])))))throw new Error('A plan references an edge missing from the map.');}
+  playing=false;lastFrame=null;el('play').textContent='▶ Play';
+  MAP=data.map.worlds[0];RUN=data.run;SCENARIO=data.scenario||null;M=RUN.metadata||{};TIME_UNIT=M.timeUnit==='step'?'step':'s';SOURCE_STEP_SECONDS=Number(M.sourceStepSeconds)||1;
+  if(SCENARIO){
+    if(!Array.isArray(SCENARIO.agents)||!Array.isArray(SCENARIO.tasks))throw new Error('Invalid scenario.json (missing agents/tasks).');
+    if(M.scenarioId && SCENARIO.id && M.scenarioId!==SCENARIO.id)throw new Error('Scenario ID does not match the run.');
+  }
+  const hasPartial=isBatchRun() && M.outcome==='no_solution' && RUN.plans.length>0;
+  el('showPartial').checked=false;el('partialLabel').hidden=!hasPartial;
+  const noTrajectories=(isBatchRun()&&(RUN.plans.length===0 || (M.outcome==='no_solution'&&!el('showPartial').checked))) || (!isBatchRun()&&RUN.plans.length===0&&!(RUN.stateRuns||[]).length);
+  el('play').disabled=noTrajectories;el('seek').disabled=noTrajectories;
+  el('showTasks').disabled=!SCENARIO?.tasks?.some(t=>t.pickupNode!==undefined&&t.deliveryNode!==undefined);
+  el('showTasks').checked=!el('showTasks').disabled;
+  const sd=el('scenarioDetails');
+  sd.textContent=SCENARIO?(isBatchRun()?`${SCENARIO.id} · fixed start→goal paths · ${SCENARIO.agents.length} agents`:`${SCENARIO.id} · ${SCENARIO.tasks.length} tasks · ${SCENARIO.disturbances?.length||0} disturbances${SCENARIO.initialPositionsStatus?' · initial agent positions unavailable':''}`):'Not provided';
+  edges=new Map(MAP.edges.map(e=>[Number(e.id),e]));
+  VEHICLE=RUN.vehicle||null;
+  VEHICLE_RADIUS=VEHICLE?Math.hypot(VEHICLE.length,VEHICLE.width)/2:0;
+  SAFETY_RADIUS=VEHICLE_RADIUS*(VEHICLE?.safetyMargin??1);
+  el('showSafety').disabled=!VEHICLE;el('showSafety').checked=Number(M.agents||0)<=40 || Number(M.agents||0)===100;
+  el('methodNote').textContent = isBatchRun()?(M.outcome==='published_only'?`Batch MAPF · ${M.solver||'unknown method'}. Published metrics only; no trajectories are available. Starts/goals are shown but no robot motion is claimed.`:`Batch MAPF · ${M.solver||'unknown method'}. Paths show planned travel from each start node to a goal node. ${VEHICLE?.halfLength!=null ? `Robot half-dimensions L=${VEHICLE.halfLength.toFixed(2)} m, W=${VEHICLE.halfWidth.toFixed(2)} m; drawn footprint ${VEHICLE.length.toFixed(2)} × ${VEHICLE.width.toFixed(2)} m.` : 'Robot symbols are schematic.'}`):VEHICLE
+    ? `PSSIPL: robot geometric radius ${VEHICLE_RADIUS.toFixed(3)} m; safety radius ${SAFETY_RADIUS.toFixed(3)} m (margin ×${Number(VEHICLE.safetyMargin??1)}). Animation shows planned trajectories.`
+    : 'RHCR–ECBS: maximum possible robot radius 0.17 m for a 0.5 m grid cell. Robot symbols are schematic; animation shows planned paths (0.5 s per step).';
+  plansByAgent=new Map();statesByAgent=new Map((RUN.stateRuns||[]).map(s=>[Number(s.agent),s.runs]));
+  EVENTS=(RUN.events||[]).filter(e=>Number.isFinite(Number(e.time))).slice().sort((a,b)=>a.time-b.time);
+  eventsByAgent=new Map();
+  for(const ev of EVENTS){let k=Number(ev.agent);if(!eventsByAgent.has(k))eventsByAgent.set(k,[]);eventsByAgent.get(k).push(ev)}
+  const packageEventsAvailable=!!SCENARIO?.tasks?.length && EVENTS.some(e=>e.taskId!=null && (e.type==='pickup'||e.type==='delivery'));
+  el('showPackages').disabled=!packageEventsAvailable;el('showPackages').checked=packageEventsAvailable && Number(M.agents||0)<=40;el('showPackages').parentElement.title=packageEventsAvailable?(M.eventTimeSource?'Package movement is reconstructed from planned stops (not measured execution). ': '')+'Each package shows task ID and pickup-site color; +N = remaining packages.':'No pickup/delivery event times available for this run.';
+  for(const p of RUN.plans){let k=Number(p.agent);if(!plansByAgent.has(k))plansByAgent.set(k,[]);plansByAgent.get(k).push(p)}
+  for(const arr of plansByAgent.values())arr.sort((a,b)=>a.startTime-b.startTime || ((a.kind==='task')-(b.kind==='task')));
+  failed=new Map((M.failedAgents||[]).map(e=>[Number(e.agent),Number(e.time)]));
+  // State 90 appears in some recovery exports, but is absent from the source
+  // state legend. It signals that the subsequent stored path must NOT be
+  // treated as recorded execution. Keep that path intact in run.json.
+  uncertainSince=new Map();
+  for(const record of RUN.stateRuns||[]){
+    const first=(record.runs||[]).find(r=>Number(r[2])===90);
+    if(first)uncertainSince.set(Number(record.agent),Number(first[0])*Number(M.sampleTime||.1));
+  }
+  stateLegend=RUN.stateLegend||{};
+  if(uncertainSince.size){
+    stateLegend={...stateLegend,state:{...(stateLegend.state||{}),'90':{label:'No valid execution trace (state 90)',color:'#8996a2'}}};
+  }
+  const defs=stateLegend.state||{};
+  STNAME=Object.fromEntries(Object.entries(defs).map(([k,v])=>[k,v.label??String(k)]));
+  stateColors=Object.fromEntries(Object.entries(defs).map(([k,v])=>[k,v.color||'#9cadbe']));
+  agentIds=[...new Set([...plansByAgent.keys(),...statesByAgent.keys(),...eventsByAgent.keys(),...(isBatchRun()?(SCENARIO?.agents||[]).map(a=>Number(a.id)):[])])].sort((a,b)=>a-b);
+  if(!agentIds.length)agentIds=Array.from({length:Number(M.agents)||0},(_,i)=>i+1);
+  if(!agentIds.length)throw new Error('No agents to display.');
+  selected=agentIds.includes(selected)?selected:agentIds[0];
+  const validMakespan=M.makespan!==null && M.makespan!==undefined && Number.isFinite(Number(M.makespan)) && Number(M.makespan)>0;
+  const incomplete=M.outcome==='incomplete' || M.makespan==='Infinity';
+  sampleEnd=validMakespan?Math.max(Number(M.makespan),Number(M.duration)||0):Math.max(Number(M.duration)||0,...(RUN.plans.flatMap(p=>(p.timePlan||[]).map(x=>Number(x[0])))),...(EVENTS.map(e=>Number(e.time))),1);
+  if(isBatchRun()&&M.outcome==='no_solution')sampleEnd=Math.max(sampleEnd,Number(M.duration)||1);
+  // An aborted recovery run may retain pre-failure plans extending far beyond
+  // the actual simulation end; never animate those hypothetical extra seconds.
+  if(!isBatchRun()&&M.variant==='fail'&&M.outcome==='incomplete'&&Number.isFinite(Number(M.duration))&&Number(M.duration)>0)
+    sampleEnd=Number(M.duration);
+  el('toFailure').disabled=M.timeOfFailure==null;el('toFailure').hidden=isBatchRun();
+  el('showTasks').closest('label').style.display=isBatchRun()?'none':'flex';el('showPackages').closest('label').style.display=isBatchRun()?'none':'flex';el('showSafety').closest('label').style.display=isBatchRun()?'none':'flex';
+  el('extraState').closest('.field').hidden=isBatchRun();el('eventNow').closest('.field').hidden=isBatchRun();el('eventList').closest('.field').hidden=isBatchRun();
+  if(isBatchRun()){const lg=document.querySelector('.maphead .legend');lg.replaceChildren();for(const [color,label] of [['#1b769e','Agent'],['#16865d','Start (ID)'],['#d17b32','Goal (ID)']]){const span=document.createElement('span'),i=document.createElement('i');i.style.background=color;span.append(i,document.createTextNode(label));lg.append(span)}}
+  else{const lg=document.querySelector('.maphead .legend');lg.replaceChildren();for(const [color,label] of [['#1b769e','Agent'],['#d64949','Failure'],['#1c9a70','Safe location'],['#16865d','P pickup'],['#d17b32','D delivery'],['#8fa5b6','Safety radius']]){const span=document.createElement('span'),i=document.createElement('i');i.style.background=color;span.append(i,document.createTextNode(label));lg.append(span)}}
+  el('seek').max=sampleEnd;el('seek').value=0;el('endTime').textContent=TIME_UNIT==='step'?`Playback ends at step ${sampleEnd.toFixed(0)} · makespan not provided`:(M.makespan==null?`Recorded trace ${sampleEnd.toFixed(1)} s · makespan unknown`:(incomplete?`Observation ${sampleEnd.toFixed(1)} s · tasks incomplete`:(sampleEnd>Number(M.makespan)+.2?`Plan trace ${sampleEnd.toFixed(1)} s · makespan ${formatMakespan(M.makespan)} s`:`Playback ends ${sampleEnd.toFixed(1)} s`)));
+  if(M.makespan==null && Number.isFinite(Number(M.inferredLastDeliveryTime)) && M.inferredLastDeliveryTime!=null)el('endTime').textContent=`Recorded paths ${sampleEnd.toFixed(1)} s · last inferred delivery ${Number(M.inferredLastDeliveryTime).toFixed(1)} s · makespan not reported`;
+  if(isBatchRun()&&M.outcome==='no_solution')el('endTime').textContent=`Partial planning trace ${sampleEnd.toFixed(1)} s · NO complete solution`;
+  if(!isBatchRun() && noTrajectories)el('endTime').textContent='No trajectory exported for this run';
+  if(M.eventTimeSource)el('methodNote').textContent += ' Package pickup/delivery events are inferred from planned node arrivals, not measured execution states.';
+  if(M.dataLimitations)el('methodNote').textContent += ' '+M.dataLimitations;
+  const notice=el('runWarning');notice.hidden=!incomplete&&!M.dataLimitations&&M.outcome!=='no_solution'&&!(M.algorithm==='RHCR-ECBS'&&M.outcome==='failed');
+  if(incomplete)notice.textContent=M.variant==='fail_no_replan'?`⚠ Failure without replanning: AGV8 stops permanently at 23.5 s. The animation continues showing original planned paths, NOT real execution. In real execution, robots approaching the blocked AGV8 would stop to avoid collision; without new plans they receive no further transport tasks. Some deliveries remain incomplete, so makespan = ∞.`:`⚠ Recovery run incomplete / simulation aborted: ${M.completedDeliveries??'?'} of ${M.tasks??'?'} deliveries completed. Saved plans are not a complete executable solution. Makespan = ∞.`;
+  if(!incomplete && M.dataLimitations)notice.textContent='ℹ '+M.dataLimitations;
+  if(M.algorithm==='RHCR-ECBS' && M.outcome==='incomplete')notice.textContent=`⚠ RHCR incomplete: ${M.completedDeliveries??'?'} of ${M.tasks??'?'} deliveries recorded; simulation reached its 2000-step cap. Makespan for the full task set is not available.`;
+  if(M.algorithm==='RHCR-ECBS' && M.outcome==='failed')notice.textContent=`⚠ RHCR solver failed according to the source data. ${M.completedDeliveries==null?'No exported delivery trace.':M.completedDeliveries+' of '+M.tasks+' deliveries appear in the saved trace.'} This is not a successful complete planning run.`;
+  if(M.algorithm==='RHCR-ECBS' && M.outcome==='incomplete')notice.textContent=`⚠ RHCR incomplete: ${M.completedDeliveries??'?'} of ${M.tasks??'?'} deliveries recorded; simulation reached its 2000-step cap. Makespan for the full task set is not available.`;
+  if(M.algorithm==='RHCR-ECBS' && M.outcome==='failed')notice.textContent=`⚠ RHCR solver failed according to the source data. ${M.completedDeliveries==null?'No exported delivery trace.':M.completedDeliveries+' of '+M.tasks+' deliveries appear in the saved trace.'} This is not a successful complete planning run.`;
+  if(isBatchRun()&&M.outcome==='no_solution')notice.textContent=`⚠ No complete MAPF solution found. Only ${M.plannedAgents||0} of ${M.agents} agent plans are available. The remaining agents are shown stationary at their start nodes; this is NOT an executable multi-agent solution. ${M.dataLimitations||''}`;
+  if(uncertainSince.size){
+    const agents=[...uncertainSince.keys()].sort((a,b)=>a-b);
+    const detail=`AGV ${agents.join(', ')}: source state 90. The original plans after this state are not an execution trace; for clarity, these robots are frozen at their last planned position before state 90 and marked ?. Their actual subsequent movement is NOT known.`;
+    notice.textContent=(notice.hidden?'ℹ ':notice.textContent+'  ') + detail;
+    notice.hidden=false;
+    el('methodNote').textContent+=' A ? denotes an uncertain position frozen at the last plan-valid time; it is not measured motion.';
+  }
+  const counts=isBatchRun()?[['Agents',M.agents??agentIds.length],['Planned',`${M.plannedAgents??RUN.plans.length}/${M.agents}`],['t_MKS',M.makespan==null?'n/a':formatMakespan(M.makespan)+' s'],['t_SOC',M.totalCost==null?'n/a':Number(M.totalCost).toFixed(2)+' s'],['t_calc (C++)',M.computationTimeMs==null?'n/a':M.computationTimeMs+' ms']]:[['Agents',M.agents??agentIds.length],['Tasks',M.tasks??'—'],['Recovery plans',M.recoveryPlans??RUN.plans.filter(p=>p.kind==='recovery').length],['Makespan',M.makespan==null?'—':formatMakespan(M.makespan)+' '+TIME_UNIT]];
+  if(!isBatchRun()&&M.completedDeliveries!=null&&M.tasks!=null)counts.push(['Deliveries',`${M.completedDeliveries}/${M.tasks}`]);
+  if(M.inferredLastDeliveryTime!=null)counts.push(['Last delivery (inferred)',Number(M.inferredLastDeliveryTime).toFixed(1)+' s']);
+  el('stats').replaceChildren();
+  for(const [label,val] of counts){const d=document.createElement('div'),b=document.createElement('b'),sp=document.createElement('span');d.className='stat';b.textContent=String(val);sp.textContent=label;d.append(b,sp);el('stats').append(d)}
+  el('agentPick').replaceChildren();
+  for(const a of agentIds){const o=document.createElement('option');o.value=a;o.textContent=`AGV ${a}`;el('agentPick').append(o)}
+  el('agentPick').value=selected;
+  // Accommodate 20+ agents without clipping the canvas timeline.
+  el('states').style.height=Math.max(182,Math.ceil(7+agentIds.length*14.5+32))+'px';
+  const stateOption=el('timelineMode').querySelector('option[value="states"]');
+  stateOption.disabled=!statesByAgent.size;
+  if(!statesByAgent.size && el('timelineMode').value==='states')el('timelineMode').value='plans';
+  // Default to tasks and payload for every run (including incomplete cases).
+  el('timelineMode').value='plans';
+  el('timelineMode').querySelector('option[value="plans"]').textContent=isBatchRun()?'Batch paths':'Tasks and payload';
+  const pts=[];for(const e of MAP.edges)for(let u=0;u<=1.00001;u+=.05){const p=point(e.id,Math.min(1,u));if(p)pts.push(p)}
+  bounds={minX:Math.min(...pts.map(p=>p.x)),maxX:Math.max(...pts.map(p=>p.x)),minY:Math.min(...pts.map(p=>p.y)),maxY:Math.max(...pts.map(p=>p.y))};
+  if(!pts.length)throw new Error('Map has no valid geometry.');
+  now=0;projection=null;updateEventList();resize();
+}
+function point(rid,u){
+  const e=edges.get(Math.abs(Number(rid)));if(!e)return null;
+  u=Math.max(0,Math.min(1,rid<0?1-u:u));const s=e.shape[0];
+  if(s[0]==='L')return{x:s[1]+(s[3]-s[1])*u,y:s[2]+(s[4]-s[2])*u,angle:Math.atan2(s[4]-s[2],s[3]-s[1])+(rid<0?Math.PI:0)};
+  if(s[0]==='A'){const th=(s[4]+u*s[5])*Math.PI/180;return{x:s[1]+s[3]*Math.cos(th),y:s[2]+s[3]*Math.sin(th),angle:th+(s[5]>=0?Math.PI/2:-Math.PI/2)+(rid<0?Math.PI:0)}}
+  return null;
+}
+function activePlan(agent,t){if(isBatchRun()&&M.outcome==='no_solution'&&!el('showPartial').checked)return null;let best=null;for(const p of plansByAgent.get(agent)||[]){if(Number(p.startTime)>t+1e-5)continue;if(!best||p.startTime>best.startTime+1e-5||(Math.abs(p.startTime-best.startTime)<1e-5&&p.kind==='task'&&best.kind!=='task'))best=p}return best}
+function segmentAt(p,t){const rows=p.timePlan;let lt=p.startTime,prevRID=p.startRoad,prevLOC=p.startLoc;
+  for(const row of rows){const [rt,rawID,uloc]=row,rid=Math.round(rawID),u0=rid===prevRID?prevLOC:0;
+    if(t<=rt||row===rows.at(-1)){const a=rt<=lt?1:Math.max(0,Math.min(1,(t-lt)/(rt-lt)));return{rid,loc:u0+a*(uloc-u0)}}
+    lt=rt;prevRID=rid;prevLOC=uloc;
+  }return{rid:p.startRoad,loc:p.startLoc};
+}
+function agentPose(agent,t){
+  // Freeze position when state 90 starts. In particular S2021 has three
+  // pre-failure paths that would otherwise appear to pass through AGV 8.
+  // This is a *visualization convention*, not a measured stopping location.
+  const unknown=uncertainSince.get(agent);
+  if(unknown!==undefined && t>=unknown)t=Math.max(0,unknown-.0001);
+  const f=failed.get(agent);if(f!==undefined&&t>=f)t=Math.max(0,f-.0001);
+  const p=activePlan(agent,t);
+  if(!p){const init=(plansByAgent.get(agent)||[])[0];const start=SCENARIO?.agents?.find(a=>Number(a.id)===agent)?.start;const rid=init?.startRoad??start?.road,loc=init?.startLoc??start?.loc;if(rid===undefined)return null;const base=point(rid,loc);return base?{...base,rid,loc}:null}
+  const s=t<p.startTime?{rid:p.startRoad,loc:p.startLoc}:segmentAt(p,t);
+  const xy=point(s.rid,s.loc);return xy?{...xy,...s}:null;
+}
+function agentState(agent,t){const runs=statesByAgent.get(agent)||[];const j=Math.max(0,Math.floor(t/Number(M.sampleTime||.1)));for(const r of runs)if(j>=r[0]&&j<r[1])return{state:r[2],wait:r[3],load:r[4]};return runs.length?{state:runs.at(-1)[2],wait:runs.at(-1)[3],load:runs.at(-1)[4]}:null}
+function cargoAt(agent,t){let carrying=null;for(const e of eventsByAgent.get(agent)||[]){if(Number(e.time)>t+1e-7)break;if(e.type==='pickup')carrying=true;if(e.type==='delivery')carrying=false}return carrying}
+function resize(){if(!bounds)return;const dpr=window.devicePixelRatio||1;for(const [c,cx] of [[canvas,ctx],[tl,tc]]){const w=c.clientWidth,h=c.clientHeight;c.width=Math.max(1,Math.round(w*dpr));c.height=Math.max(1,Math.round(h*dpr));cx.setTransform(dpr,0,0,dpr,0,0)}W=canvas.clientWidth;H=canvas.clientHeight;TLW=tl.clientWidth;TLH=tl.clientHeight;const pad=36;
+const dx=Math.max(.01,bounds.maxX-bounds.minX),dy=Math.max(.01,bounds.maxY-bounds.minY),s=Math.max(0.01,Math.min(Math.max(1,W-2*pad)/dx,Math.max(1,H-2*pad)/dy));mapScale=s;
+projection=p=>({x:W/2+(p.x-(bounds.maxX+bounds.minX)/2)*s,y:H/2-(p.y-(bounds.maxY+bounds.minY)/2)*s});draw()}
+function roadCurve(rid,u0,u1){const e=edges.get(Math.abs(rid));if(!e)return[];const n=e.shape[0][0]==='A'?24:2;return Array.from({length:n},(_,i)=>point(rid,u0+(u1-u0)*i/(n-1)))}
+function strokeCurve(pts,color,width=1,dash=[]){if(pts.length<2)return;ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.beginPath();pts.forEach((p,j)=>{if(!p)return;const v=projection(p);j?ctx.lineTo(v.x,v.y):ctx.moveTo(v.x,v.y)});ctx.stroke();ctx.setLineDash([])}
+function drawTaskLocations(){
+ if(!el('showTasks').checked||!SCENARIO?.tasks?.length)return;
+ const nodeCoords=new Map();
+ for(const n of MAP.nodes||[])if(n.location?.length>=2)nodeCoords.set(Number(n.id),{x:Number(n.location[0]),y:Number(n.location[1])});
+ if(!nodeCoords.size)for(const e of MAP.edges){if(!nodeCoords.has(Number(e.from)))nodeCoords.set(Number(e.from),point(e.id,0));if(!nodeCoords.has(Number(e.to)))nodeCoords.set(Number(e.to),point(e.id,1));}
+ const marks=new Map();
+ const stacks=new Map();
+ if(el('showPackages').checked){
+   // Task IDs and their pickup nodes come from the scenario. Pickup/delivery
+   // event times determine if a specific package is waiting, carried or delivered.
+   const taskEvents=new Map();
+   for(const ev of EVENTS){
+     if(ev.taskId==null)continue;
+     const tid=Number(ev.taskId);
+     if(!taskEvents.has(tid))taskEvents.set(tid,{});
+     const e=taskEvents.get(tid);
+     if(ev.type==='pickup')e.pickup=Number(ev.time);
+     if(ev.type==='delivery')e.delivery=Number(ev.time);
+   }
+   for(const task of SCENARIO.tasks){
+     const tid=Number(task.id),release=Number(task.releaseTime||0);
+     if(!Number.isFinite(tid)||release>now+0.001)continue;
+     const ev=taskEvents.get(tid)||{};
+     const delivered=ev.delivery!=null && ev.delivery<=now+0.0001;
+     const picked=ev.pickup!=null && ev.pickup<=now+0.0001;
+     const type=delivered?'D':!picked?'P':null;
+     if(!type)continue; // Currently carried by an agent.
+     const nid=Number(type==='P'?task.pickupNode:task.deliveryNode);
+     const pickupNode=Number(task.pickupNode);
+     if(!Number.isFinite(nid)||!Number.isFinite(pickupNode)||!nodeCoords.has(nid))continue;
+     const key=type+':'+nid;
+     if(!stacks.has(key))stacks.set(key,[]);
+     // The event timestamp defines insertion order for delivered packages.
+     // For waiting pickups, use the task release time; task ID resolves ties.
+     const stackTime=type==='D'?Number(ev.delivery):release;
+     stacks.get(key).push({taskId:tid,pickupNode,stackTime});
+   }
+   for(const packages of stacks.values())packages.sort((a,b)=>a.stackTime-b.stackTime||a.taskId-b.taskId);
+ }
+
+ for(const task of SCENARIO.tasks||[]){for(const [node,type] of [[task.pickupNode,'P'],[task.deliveryNode,'D']]){
+   const id=Number(node);if(!Number.isFinite(id)||!nodeCoords.has(id))continue;
+   const k=type+':'+id;marks.set(k,{node:id,type,world:nodeCoords.get(id)});
+ }}
+ for(const mark of marks.values()){
+   const v=projection(mark.world),isPick=mark.type==='P';
+   ctx.beginPath();ctx.arc(v.x,v.y,7.2,0,Math.PI*2);
+   ctx.fillStyle=isPick?'#16865d':'#c9752f';ctx.fill();ctx.lineWidth=1.8;ctx.strokeStyle='#fff';ctx.stroke();
+   ctx.font='bold 9px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff';ctx.fillText(mark.type,v.x,v.y+.5);
+   const packages=stacks.get(mark.type+':'+mark.node)||[];
+   if(packages.length){
+     // Vertical stack, up to four packages: oldest visible at the top,
+     // newest (by release/delivery time) directly above the station.
+     const visible=packages.slice(-4),spacing=16,baseY=v.y-21,bx=v.x;
+     for(let i=0;i<visible.length;i++){
+       const pkg=visible[i],cy=baseY-(visible.length-1-i)*spacing;
+       // Golden-angle hues give every pickup site a persistent color.
+       const hue=((pkg.pickupNode*137.508)%360+360)%360;
+       ctx.fillStyle=`hsl(${hue.toFixed(1)} 57% 37%)`;
+       ctx.strokeStyle='#fff';ctx.lineWidth=1.25;
+       ctx.fillRect(bx-7,cy-7,14,14);
+       ctx.strokeRect(bx-7,cy-7,14,14);
+       ctx.strokeStyle='rgba(255,255,255,.52)';ctx.lineWidth=.65;
+       ctx.beginPath();ctx.moveTo(bx-5.4,cy-4.8);ctx.lineTo(bx+5.4,cy-4.8);ctx.stroke();
+       ctx.font='bold 9px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+       ctx.fillStyle='#fff';ctx.fillText(String(pkg.taskId),bx,cy+1.2);
+     }
+     const hidden=packages.length-visible.length;
+     if(hidden>0){
+       const label='+'+hidden;
+       ctx.font='bold 9px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+       const w=Math.max(17,ctx.measureText(label).width+6),by=baseY-visible.length*spacing;
+       ctx.fillStyle='rgba(255,255,255,.97)';ctx.strokeStyle='#ccd9e2';ctx.lineWidth=.8;
+       ctx.fillRect(bx-w/2,by-6,w,12);ctx.strokeRect(bx-w/2,by-6,w,12);
+       ctx.fillStyle='#253b4c';ctx.fillText(label,bx,by+.6);
+     }
+   }
+
+
+ }
+ ctx.textBaseline='alphabetic';
+}
+function batchNodePoint(id){
+  for(const node of MAP.nodes||[])if(Number(node.id)===Number(id)&&node.location?.length>=2)return{x:Number(node.location[0]),y:Number(node.location[1])};
+  for(const edge of MAP.edges){if(Number(edge.from)===Number(id))return point(edge.id,0);if(Number(edge.to)===Number(id))return point(edge.id,1)}
+  return null;
+}
+function drawBatchMarkers(){
+  if(!isBatchRun())return;
+  const agents=SCENARIO.agents||[];
+  // Draw goals first; starts are drawn on top for coincident positions.
+  for(const kind of ['goal','start'])for(const a of agents){
+    const nid=kind==='goal'?a.goalNode:a.startNode,pos=batchNodePoint(nid);
+    if(!pos)continue;
+    const v=projection(pos),x=v.x+(kind==='goal'?9:-9),y=v.y+(kind==='goal'?-9:9),r=6.8;
+    ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.fillStyle=kind==='goal'?'#d17b32':'#16865d';ctx.fill();
+    ctx.lineWidth=1.2;ctx.strokeStyle='#fff';ctx.stroke();
+    ctx.font='bold 9px system-ui';ctx.textBaseline='middle';ctx.textAlign='center';ctx.fillStyle='#fff';ctx.fillText(String(a.id),x,y+.6);
+  }
+  ctx.textBaseline='alphabetic';
+}
+function drawMap(){ctx.clearRect(0,0,W,H);ctx.fillStyle='#fbfcfd';ctx.fillRect(0,0,W,H);
+for(const e of MAP.edges){strokeCurve(roadCurve(e.id,0,1),'#b5c3ce',3.2);if(!e.twoway){const a=projection(point(e.id,.43)),b=projection(point(e.id,.58));const angle=Math.atan2(b.y-a.y,b.x-a.x),x=b.x,y=b.y;ctx.fillStyle='#92a6b5';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-7*Math.cos(angle-.45),y-7*Math.sin(angle-.45));ctx.lineTo(x-7*Math.cos(angle+.45),y-7*Math.sin(angle+.45));ctx.fill()}}
+for(const sl of MAP.safe_locations||[]){const p=point(sl.road,sl.at);if(!p)continue;const v=projection(p);ctx.beginPath();ctx.arc(v.x,v.y,5.5,0,Math.PI*2);ctx.fillStyle=sl.virtual?'#fff':'#1fa67e';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#15986f';ctx.stroke()}
+if(el('showEdgeLabels').checked){
+  ctx.font='10px system-ui';ctx.textBaseline='middle';ctx.textAlign='center';
+  for(const e of MAP.edges){const c=point(e.id,.5),a=point(e.id,.48),b=point(e.id,.52);if(!c||!a||!b)continue;
+    const vc=projection(c),va=projection(a),vb=projection(b),dx=vb.x-va.x,dy=vb.y-va.y,m=Math.max(1,Math.hypot(dx,dy));
+    const x=vc.x-dy/m*9,y=vc.y+dx/m*9,txt=String(e.sourceRoadId??e.id),w=ctx.measureText(txt).width+7;
+    ctx.fillStyle='rgba(255,255,255,.90)';ctx.fillRect(x-w/2,y-7,w,14);
+    ctx.fillStyle='#526a7d';ctx.fillText(txt,x,y);
+  }
+  ctx.textBaseline='alphabetic';
+}
+if(el('showNodeLabels').checked){const nodes=new Map();for(const e of MAP.edges){nodes.set(e.from,point(e.id,0));nodes.set(e.to,point(e.id,1))}ctx.fillStyle='#5c7183';ctx.font='10px system-ui';ctx.textAlign='left';for(const [id,p] of nodes){if(!p)continue;const v=projection(p);ctx.fillText(String(id),v.x+3,v.y-4)}}}
+function drawActivePath(agent,t){const unknown=uncertainSince.get(agent);if(unknown!==undefined&&t>=unknown)return;const ft=failed.get(agent);if(ft!==undefined&&t>=ft)t=Math.max(0,ft-0.0001);const p=activePlan(agent,t);if(!p)return;let lt=p.startTime,prevRID=p.startRoad,prevLOC=p.startLoc;
+for(const row of p.timePlan){const [rt,rawID,u]=row,rid=Math.round(rawID),from=rid===prevRID?prevLOC:0;if(rt>t){const start=rt===lt?from:from+(u-from)*Math.max(0,Math.min(1,(t-lt)/(rt-lt)));strokeCurve(roadCurve(rid,start,u),'#ef9b45',2.8,[5,4])}lt=rt;prevRID=rid;prevLOC=u}}
+function drawAgents(){const lengthPx=VEHICLE?VEHICLE.length*mapScale:13,widthPx=VEHICLE?VEHICLE.width*mapScale:9,halfDiagPx=VEHICLE?VEHICLE_RADIUS*mapScale:7,safetyPx=SAFETY_RADIUS*mapScale,poses=[];
+for(const a of agentIds){const pose=agentPose(a,now);if(!pose||!Number.isFinite(pose.x)||!Number.isFinite(pose.y))continue;poses.push({a,pose,v:projection(pose),isFailed:failed.has(a)&&now>=failed.get(a),isUncertain:uncertainSince.has(a)&&now>=uncertainSince.get(a)})}
+if(VEHICLE&&el('showSafety').checked){for(const {v,isFailed} of poses){ctx.beginPath();ctx.arc(v.x,v.y,safetyPx,0,Math.PI*2);ctx.fillStyle=isFailed?'rgba(206,65,65,.07)':'rgba(59,130,183,.045)';ctx.fill();ctx.strokeStyle=isFailed?'rgba(198,63,63,.65)':'rgba(89,125,148,.65)';ctx.lineWidth=1;ctx.setLineDash([4,3]);ctx.stroke();ctx.setLineDash([])}}
+for(const {a,pose,v,isFailed,isUncertain} of poses){const chosen=a===selected;if(chosen){ctx.beginPath();ctx.arc(v.x,v.y,Math.max(halfDiagPx+5,10),0,Math.PI*2);ctx.strokeStyle='#f0a54e';ctx.lineWidth=2.2;ctx.stroke()}
+ctx.save();if(isUncertain)ctx.globalAlpha=0.52;else if(M.outcome==='incomplete' && now>=(M.timeOfFailure??Infinity) && !isFailed)ctx.globalAlpha=0.45;ctx.translate(v.x,v.y);ctx.rotate(-(pose.angle||0));ctx.fillStyle=isFailed?'#c84545':colors[(a-1)%colors.length];ctx.strokeStyle=chosen?'#b46b18':'#fff';ctx.lineWidth=chosen?2:1.2;ctx.fillRect(-lengthPx/2,-widthPx/2,lengthPx,widthPx);ctx.strokeRect(-lengthPx/2,-widthPx/2,lengthPx,widthPx);
+if(!isFailed){ctx.beginPath();ctx.moveTo(lengthPx/2-2,0);ctx.lineTo(Math.max(0,lengthPx/2-6),-Math.min(3,widthPx/3));ctx.lineTo(Math.max(0,lengthPx/2-6),Math.min(3,widthPx/3));ctx.closePath();ctx.fillStyle='#fff';ctx.fill()}
+else{ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(-lengthPx/3,-widthPx/3);ctx.lineTo(lengthPx/3,widthPx/3);ctx.moveTo(-lengthPx/3,widthPx/3);ctx.lineTo(lengthPx/3,-widthPx/3);ctx.stroke()}
+ctx.restore();
+if(isUncertain){
+  // A small badge beside, not on, the schematic vehicle.
+  const bx=v.x+Math.max(10,Math.min(20,lengthPx/2+5)),by=v.y-14;
+  ctx.beginPath();ctx.arc(bx,by,9,0,2*Math.PI);
+  ctx.fillStyle='#fff4c1';ctx.fill();ctx.strokeStyle='#a97018';ctx.lineWidth=1.6;ctx.stroke();
+  ctx.font='bold 13px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillStyle='#80510e';ctx.fillText('?',bx,by+0.5);
+  ctx.textBaseline='alphabetic';
+}
+if(isFailed){
+  // Prominent failure badge; the original small cross within the robot is
+  // insufficient for dense maps / small robots.
+  ctx.beginPath();ctx.arc(v.x,v.y,11.5,0,Math.PI*2);
+  ctx.fillStyle='#c52332';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2.2;ctx.stroke();
+  ctx.lineCap='round';ctx.strokeStyle='#fff';ctx.lineWidth=3.1;
+  ctx.beginPath();ctx.moveTo(v.x-5.3,v.y-5.3);ctx.lineTo(v.x+5.3,v.y+5.3);
+  ctx.moveTo(v.x+5.3,v.y-5.3);ctx.lineTo(v.x-5.3,v.y+5.3);ctx.stroke();
+}
+// A small cargo marker is shown when the event stream (or the optional state) says the agent is loaded.
+const loaded=cargoAt(a,now);if(!isFailed&&(loaded===true || (loaded===null&&agentState(a,now)?.load===241))){ctx.fillStyle='#14744e';ctx.beginPath();ctx.arc(v.x,v.y,Math.max(2,Math.min(4,widthPx*.35)),0,Math.PI*2);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=.75;ctx.stroke()}
+if(agentIds.length<=40||chosen){const y=v.y-Math.max(widthPx/2,halfDiagPx)-4;ctx.font='bold 10px system-ui';ctx.textAlign='center';ctx.textBaseline='bottom';const txt=String(a),tw=ctx.measureText(txt).width+6;ctx.fillStyle='rgba(255,255,255,.9)';ctx.fillRect(v.x-tw/2,y-12,tw,12);ctx.fillStyle=isFailed?'#b23737':'#253c4e';ctx.fillText(txt,v.x,y)}}ctx.textBaseline='alphabetic'}
+function timeX(time,L,barW){return L+Math.max(0,Math.min(1,time/sampleEnd))*barW}
+function drawTimeline(){tc.clearRect(0,0,TLW,TLH);const L=47,R=14,T=7,row=14.5,barW=TLW-L-R,showStates=el('timelineMode').value==='states';
+for(let i=0;i<agentIds.length;i++){const a=agentIds[i],y=T+i*row;tc.font='10px system-ui';tc.textAlign='right';tc.fillStyle='#5c7182';tc.fillText(String(a),L-10,y+10);tc.fillStyle='#e7edf1';tc.fillRect(L,y,barW,10);
+if(showStates){for(const r of statesByAgent.get(a)||[]){const x0=timeX(r[0]*(M.sampleTime||.1),L,barW),x1=timeX(r[1]*(M.sampleTime||.1),L,barW);tc.fillStyle=stateColors[r[2]]||'#aab8c3';tc.fillRect(x0,y,Math.max(0,x1-x0),10)}}
+else{
+  // Active-plan segments: transport vs recovery, each only until the next plan begins.
+  const ps=(isBatchRun()&&M.outcome==='no_solution'&&!el('showPartial').checked)?[]:(plansByAgent.get(a)||[]);
+  for(let k=0;k<ps.length;k++){const p=ps[k],next=ps[k+1],x0=timeX(p.startTime,L,barW),tEnd=Math.min(sampleEnd,Number(p.timePlan.at(-1)?.[0]??p.startTime),next?Number(next.startTime):sampleEnd),x1=timeX(Math.max(tEnd,p.startTime),L,barW);
+    tc.fillStyle=p.kind==='recovery'?'#e8ba74':'#a8c4db';tc.fillRect(x0,y+1,Math.max(1,x1-x0),8)}
+  // Cargo stretches are calculated solely from optional pickup/delivery events.
+  const events=eventsByAgent.get(a)||[];let picked=null;
+  for(const ev of events){if(ev.type==='pickup')picked=Number(ev.time);if(ev.type==='delivery'&&picked!==null){const x0=timeX(picked,L,barW),x1=timeX(ev.time,L,barW);tc.fillStyle='#268963';tc.fillRect(x0,y+2,Math.max(1,x1-x0),6);picked=null}}
+  if(picked!==null){tc.fillStyle='#268963';tc.fillRect(timeX(picked,L,barW),y+2,Math.max(1,timeX(sampleEnd,L,barW)-timeX(picked,L,barW)),6)}
+  // Override the hypothetical continuation of any invalidated pre-failure plans.
+  const unknown=uncertainSince.get(a);
+  if(unknown!==undefined){const x0=timeX(unknown,L,barW);tc.fillStyle='#cbd3d9';tc.fillRect(x0,y,Math.max(0,timeX(sampleEnd,L,barW)-x0),10);
+    tc.fillStyle='#755a22';tc.font='bold 10px system-ui';tc.textAlign='left';tc.fillText('?',Math.min(x0+3,TLW-14),y+9)}
+  // Triangle = pickup; square = delivery.
+  for(const ev of events){const x=timeX(ev.time,L,barW);tc.fillStyle=ev.type==='pickup'?'#158254':'#bd5a35';if(ev.type==='pickup'){tc.beginPath();tc.moveTo(x,y-2);tc.lineTo(x-3.2,y+4);tc.lineTo(x+3.2,y+4);tc.closePath();tc.fill()}else if(ev.type==='delivery'){tc.fillRect(x-2.8,y+5,5.6,5.6)}}
+}
+if(selected===a){tc.strokeStyle='#ef9843';tc.lineWidth=1.3;tc.strokeRect(L-2,y-2,barW+4,14)}}
+const x=timeX(now,L,barW);tc.strokeStyle='#ce3542';tc.lineWidth=1.5;tc.beginPath();tc.moveTo(x,0);tc.lineTo(x,T+agentIds.length*row+3);tc.stroke();tc.font='10px system-ui';tc.textAlign='center';tc.fillStyle='#5b7081';for(let i=0;i<=5;i++)tc.fillText((sampleEnd*i/5).toFixed(0)+(TIME_UNIT==='step'?'':'s'),L+i*barW/5,TLH-14);
+const legend=el('timelineLegend');legend.replaceChildren();
+if(showStates){const info=document.createElement('span');info.textContent='Colors: stateLegend in run.json';legend.append(info)}
+else{for(const [color,text] of (isBatchRun()?[['#a8c4db','Planned path']]:[['#a8c4db','Task plan'],['#e8ba74','Recovery plan'],['#268963','Carrying payload']])){const item=document.createElement('span'),key=document.createElement('i');key.className='key';key.style.background=color;item.append(key,document.createTextNode(text));legend.append(item)}if(!isBatchRun()){const d=document.createElement('span');d.textContent='▲ Pickup   ■ Delivery';legend.append(d);if(uncertainSince.size){const x=document.createElement('span');x.textContent='? Invalidated old plan / position uncertain';legend.append(x)}}}}
+function describeState(kind,code){if(code===undefined||code===null)return'—';return (stateLegend[kind]||{})[String(code)]?.label || String(code)}
+function updateEventList(){const root=el('eventList');root.replaceChildren();const evs=eventsByAgent.get(selected)||[];
+if(!evs.length){root.textContent='No event data';return}
+for(const ev of evs){const line=document.createElement('div');line.textContent=`${Number(ev.time).toFixed(1)} s – ${ev.type==='pickup'?'Pickup':ev.type==='delivery'?'Delivery':ev.type}`+(ev.taskId!==undefined?` (task ${ev.taskId})`:'');root.append(line)}}
+function updateSide(){el('timeNow').textContent=TIME_UNIT==='step'?'Step '+now.toFixed(1):now.toFixed(1)+' s';el('seek').value=now;el('vehicleInfo').textContent=VEHICLE?(isBatchRun()?`${Number(VEHICLE.length).toFixed(2)} × ${Number(VEHICLE.width).toFixed(2)} m (full); half L=${Number(VEHICLE.halfLength).toFixed(2)} m, W=${Number(VEHICLE.halfWidth).toFixed(2)} m`:`${Number(VEHICLE.length).toFixed(3)} × ${Number(VEHICLE.width).toFixed(3)} m; geometric radius ${VEHICLE_RADIUS.toFixed(3)} m; safety radius ${SAFETY_RADIUS.toFixed(3)} m`):(isBatchRun()?'Not specified · schematic robot symbols':'Maximum possible radius: 0.17 m (0.5 m grid)');
+const st=agentState(selected,now),p=activePlan(selected,now),pose=agentPose(selected,now),f=failed.get(selected),load=cargoAt(selected,now),unknown=uncertainSince.get(selected),isUncertain=unknown!==undefined&&now>=unknown;
+el('agentState').textContent=isUncertain?`State 90 · no valid executed trajectory from ${unknown.toFixed(1)} s`:st?describeState('state',st.state):'No state data';
+el('activePlan').textContent=isUncertain?'Previous plan invalidated (kept in run JSON)':p?(p.kind==='task'?`Task ${p.taskId??''}`:p.kind==='recovery'?'Recovery plan to safe location':p.kind==='batch'?'Batch start → goal':p.kind):(isBatchRun()?(M.outcome==='published_only'?'No trajectory supplied':M.outcome==='no_solution'&&!el('showPartial').checked?'Partial path hidden':'Unplanned · no route found'):'No active plan');
+const initial=SCENARIO?.agents?.find(a=>Number(a.id)===selected)?.start;el('agentStart').textContent=initial?`RID ${initial.road}, LOC ${Number(initial.loc).toFixed(2)}`:'Not specified';
+el('startPlan').textContent=p?Number(p.startTime).toFixed(2)+' '+TIME_UNIT:'—';el('roadNow').textContent=pose?`${pose.rid} (LOC ${(pose.loc??0).toFixed(2)})`:'—';
+if(isBatchRun()){const a=SCENARIO?.agents?.find(x=>Number(x.id)===selected);el('goalPlan').textContent=a?`Node ${a.goalNode}`:'—';el('agentStart').textContent=a?`Node ${a.startNode}`:'—';}else if(p){const end=p.timePlan.at(-1);el('goalPlan').textContent=`RID ${Math.round(end[1])}, LOC ${Number(end[2]).toFixed(2)}`+(p.kind==='task'?` · Pickup ${p.pickDrop?.[0]??'—'}, delivery ${p.pickDrop?.[1]??'—'}`:'')}else el('goalPlan').textContent='—';
+const loaded=load===null?(st?describeState('load',st.load):'No data'):load?'Carrying payload':'Empty';
+el('extraState').textContent=loaded+(st?' · '+describeState('wait',st.wait):'');
+let last=null;for(const ev of eventsByAgent.get(selected)||[]){if(ev.time<=now+1e-8)last=ev;else break}
+el('eventNow').textContent=isUncertain?`Position frozen for display at ${unknown.toFixed(1)} s (not measured)`:(last?`${last.type==='pickup'?'Pickup':'Delivery'} at ${Number(last.time).toFixed(1)} s`:(f!==undefined&&now>=f?`Failure at ${f.toFixed(1)} s`:'—'));
+if(f!==undefined&&now>=f)el('eventNow').textContent=`Failure at ${f.toFixed(1)} s`;
+}
+function draw(){if(!projection)return;drawMap();drawTaskLocations();if(isBatchRun())drawBatchMarkers();if(el('showPath').checked)drawActivePath(selected,now);drawAgents();drawTimeline();updateSide()}
+function setTime(t){now=Math.max(0,Math.min(sampleEnd,Number(t)||0));draw()}
+function playToggle(){if(el('play').disabled)return;playing=!playing;lastFrame=null;el('play').textContent=playing?'❚❚ Pause':'▶ Play';if(playing)requestAnimationFrame(tick)}
+function tick(ts){if(!playing)return;if(lastFrame!==null)setTime(now+(ts-lastFrame)/1000*Number(el('speed').value));lastFrame=ts;if(now>=sampleEnd){playing=false;el('play').textContent='▶ Play'}else requestAnimationFrame(tick)}
+el('play').onclick=playToggle;el('restart').onclick=()=>setTime(0);el('toFailure').onclick=()=>setTime(M.timeOfFailure??0);
+el('seek').oninput=e=>setTime(Number(e.target.value));el('agentPick').onchange=e=>{selected=Number(e.target.value);updateEventList();draw()};
+for(const id of ['showPath','showTasks','showPackages','showNodeLabels','showEdgeLabels','showSafety','timelineMode'])el(id).onchange=draw;
+el('showPartial').onchange=()=>{const disabled=isBatchRun()&&(RUN.plans.length===0||(M.outcome==='no_solution'&&!el('showPartial').checked));el('play').disabled=disabled;el('seek').disabled=disabled;if(disabled){playing=false;lastFrame=null;el('play').textContent='▶ Play';setTime(0)}else draw()};
+canvas.addEventListener('click',e=>{if(!projection)return;const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=null,dist=18;for(const a of agentIds){const p=agentPose(a,now);if(!p)continue;const v=projection(p),d=Math.hypot(x-v.x,y-v.y);if(d<dist){dist=d;best=a}}if(best!==null){selected=best;el('agentPick').value=best;updateEventList();draw()}});
+tl.addEventListener('click',e=>{const r=tl.getBoundingClientRect(),L=47,R=14;setTime(Math.max(0,Math.min(1,(e.clientX-r.left-L)/(tl.clientWidth-L-R)))*sampleEnd)});
+new ResizeObserver(resize).observe(canvas);new ResizeObserver(resize).observe(tl);
+window.addEventListener('keydown',e=>{if(e.code==='Space'&&!['BUTTON','SELECT','INPUT'].includes(e.target.tagName)){e.preventDefault();playToggle()}if(e.code==='ArrowRight')setTime(now+SOURCE_STEP_SECONDS);if(e.code==='ArrowLeft')setTime(now-SOURCE_STEP_SECONDS)});
+// The catalog is a small manifest. On HTTP(S), JSON files are fetched on demand;
+// on file:// small generated JavaScript wrappers load the requested run without a server.
+let embeddedBundle=null, activeCatalog=null, remoteCatalog=false;
+const jsonCache=new Map();
+function showCatalog(catalog){
+  activeCatalog=catalog;
+  const list=el('scenarioPick');list.replaceChildren();
+  for(const item of (catalog.runs||[])){
+    const option=document.createElement('option');option.value=item.id;option.textContent=item.label||item.id;list.add(option);
+  }
+}
+async function getCatalogData(entry){
+  if(remoteCatalog){
+    async function fetchJson(path){
+      if(!jsonCache.has(path)){
+        const response=await fetch(path,{cache:'no-store'});
+        if(!response.ok)throw new Error(`Unable to load ${path} (${response.status}).`);
+        jsonCache.set(path,await response.json());
+      }
+      return jsonCache.get(path);
+    }
+    const [map,scenario,run]=await Promise.all([fetchJson(entry.map),entry.scenario?fetchJson(entry.scenario):Promise.resolve(null),fetchJson(entry.run)]);
+    return {map,scenario,run};
+  }
+  const map=embeddedBundle?.maps?.[entry.map],scenario=entry.scenario?embeddedBundle?.scenarios?.[entry.scenario]:null;
+  // file:// blocks fetch for most browsers. Script tags may load sibling JS files.
+  // Each local wrapper is generated from the same physical run JSON and loaded only on selection.
+  if(!embeddedBundle.runs[entry.id]){
+    if(!entry.localRunScript)throw new Error(`Missing local loader for ${entry.id}`);
+    await new Promise((resolve,reject)=>{
+      const script=document.createElement('script');script.src=entry.localRunScript;
+      script.onload=()=>{script.remove();resolve()};
+      script.onerror=()=>{script.remove();reject(new Error(`Unable to load ${entry.localRunScript}`))};
+      document.head.appendChild(script);
+    });
+  }
+  const run=embeddedBundle.runs[entry.id];
+  if(!map||!run)throw new Error(`Missing map or run JSON for ${entry.id}`);
+  return {map,scenario,run};
+}
+async function pickScenario(id){
+  const entry=(activeCatalog?.runs||[]).find(r=>r.id===id);
+  if(!entry)return;
+  const prior=el('scenarioPick').value;
+  try{
+    el('scenarioPick').disabled=true;
+    const data=await getCatalogData(entry);
+    initialize(data);
+    el('scenarioPick').value=id;
+    el('loadStatus').textContent=(remoteCatalog?'From JSON catalog: ':'Local result: ')+(entry.label||id);
+    const dl=el('runJsonLink'),vw=el('viewRunJsonLink');dl.href=entry.run;vw.href=entry.run;dl.download=entry.id+'.json';dl.hidden=false;vw.hidden=false;
+    const partner=entry.baselineRunId || activeCatalog?.runs?.find(x=>x.baselineRunId===entry.id)?.id;const switcher=el('pairedRun');switcher.hidden=!partner;switcher.textContent=entry.baselineRunId?'◀ View matching normal':'View matching failure ▶';switcher.onclick=partner?()=>pickScenario(partner):null;
+    const makespan=data.run.metadata?.makespan;
+    const descriptor=entry.variant==='imported_path_log'?'imported discrete positions':entry.variant==='historical'?'historical saved plans':entry.variant==='normal'?'normal':entry.variant==='fail_no_replan'?'without replanning':'failure / replanning';
+    el('scenarioInfo').textContent=`${entry.scenarioId||id} · ${entry.category==='batch'?(M.outcome==='no_solution'?'no full solution':`makespan ${formatMakespan(makespan)} s`):`makespan ${makespan==null?'unknown':formatMakespan(makespan)+(M.timeUnit==='step'?' steps':' s')}`} · ${entry.category==='batch'?'batch start–goal':descriptor}`;
+  }catch(err){
+    console.error(err);el('loadStatus').textContent='Error: '+err.message;
+    el('scenarioPick').value=prior;
+  }finally{el('scenarioPick').disabled=false;}
+}
+el('scenarioPick').addEventListener('change',e=>pickScenario(e.target.value));
+el('loadData').onclick=async()=>{
+  const mf=el('mapFile').files[0],rf=el('runFile').files[0];
+  if(!mf||!rf){el('loadStatus').textContent='Select a map and run file.';return}
+  try{
+    const sf=el('scenarioFile').files[0];
+    const [map,run,scenario]=await Promise.all([mf.text().then(JSON.parse),rf.text().then(JSON.parse),sf?sf.text().then(JSON.parse):Promise.resolve(null)]);
+    initialize({map,run,scenario});
+    if(!el('scenarioPick').querySelector('option[value="custom"]')){
+      const option=document.createElement('option');option.value='custom';option.textContent='Custom files';el('scenarioPick').add(option);
+    }
+    el('scenarioPick').value='custom';
+    el('scenarioInfo').textContent='Loaded manually';el('pairedRun').hidden=true;el('runJsonLink').hidden=true;el('viewRunJsonLink').hidden=true;
+    el('loadStatus').textContent=`Loaded: ${mf.name} + ${rf.name}`;
+  }catch(err){el('loadStatus').textContent='Error: '+err.message;console.error(err)}
+};
+async function startup(){
+  const embedded=el('dataset');
+  try{
+    if(window.MAPF_DATA)embeddedBundle=window.MAPF_DATA;
+    else if(embedded?.textContent.trim().startsWith('{'))embeddedBundle=JSON.parse(embedded.textContent);
+    if(!embeddedBundle?.catalog?.runs?.length)throw new Error('Embedded catalog is missing.');
+    showCatalog(embeddedBundle.catalog);
+    const requested=(new URLSearchParams(location.search).get('run') || (window.__initialRunId || (window.name.startsWith('run:') ? window.name.slice(4) : null)));
+    await pickScenario(embeddedBundle.catalog.runs.some(x=>x.id===requested)?requested:(embeddedBundle.catalog.default || embeddedBundle.catalog.runs[0].id));
+  }catch(err){console.error(err);el('loadStatus').textContent='Embedded catalog error: '+err.message}
+  if(location.protocol==='http:'||location.protocol==='https:'){
+    try{
+      const res=await fetch('catalog.json',{cache:'no-store'});
+      if(!res.ok)throw new Error('catalog.json unavailable');
+      const catalog=await res.json();
+      if(!Array.isArray(catalog.runs))throw new Error('Invalid catalog.json');
+      remoteCatalog=true;showCatalog(catalog);
+      const requested=(new URLSearchParams(location.search).get('run') || (window.__initialRunId || (window.name.startsWith('run:') ? window.name.slice(4) : null)));
+      await pickScenario(catalog.runs.some(x=>x.id===requested)?requested:(catalog.default || catalog.runs[0]?.id));
+    }catch(err){
+      console.warn(err);
+      remoteCatalog=false;
+      if(embeddedBundle?.catalog){showCatalog(embeddedBundle.catalog);const requested=(new URLSearchParams(location.search).get('run') || (window.__initialRunId || (window.name.startsWith('run:') ? window.name.slice(4) : null)));await pickScenario(embeddedBundle.catalog.runs.some(x=>x.id===requested)?requested:embeddedBundle.catalog.default)}
+      el('loadStatus').textContent='Online catalog unavailable; showing embedded runs.';
+    }
+  }
+}
+startup();
+
+</script></body></html>

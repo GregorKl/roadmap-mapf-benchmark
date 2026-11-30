@@ -1,0 +1,248 @@
+{
+  "formatVersion": "mapf-scenario-0.1",
+  "id": "S2021_fail",
+  "type": "lifelong_pickdrop",
+  "seed": 2021,
+  "agents": [
+    {
+      "id": 1,
+      "start": {
+        "road": 39,
+        "loc": 0.8
+      }
+    },
+    {
+      "id": 2,
+      "start": {
+        "road": 4341,
+        "loc": 0.5
+      }
+    },
+    {
+      "id": 3,
+      "start": {
+        "road": 4442,
+        "loc": 0.5
+      }
+    },
+    {
+      "id": 4,
+      "start": {
+        "road": 4038,
+        "loc": 0.5
+      }
+    },
+    {
+      "id": 5,
+      "start": {
+        "road": 5149,
+        "loc": 0.5
+      }
+    },
+    {
+      "id": 6,
+      "start": {
+        "road": 5250,
+        "loc": 0.5
+      }
+    },
+    {
+      "id": 7,
+      "start": {
+        "road": 4846,
+        "loc": 0.5
+      }
+    },
+    {
+      "id": 8,
+      "start": {
+        "road": 39,
+        "loc": 0.8
+      }
+    },
+    {
+      "id": 9,
+      "start": {
+        "road": 4038,
+        "loc": 0.18
+      }
+    },
+    {
+      "id": 10,
+      "start": {
+        "road": 4846,
+        "loc": 0.18
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": 1,
+      "pickupNode": 14,
+      "deliveryNode": 5,
+      "releaseTime": 0,
+      "pickupWait": 2,
+      "deliveryWait": 3
+    },
+    {
+      "id": 2,
+      "pickupNode": 19,
+      "deliveryNode": 5,
+      "releaseTime": 0,
+      "pickupWait": 2,
+      "deliveryWait": 3
+    },
+    {
+      "id": 3,
+      "pickupNode": 3,
+      "deliveryNode": 13,
+      "releaseTime": 0,
+      "pickupWait": 2,
+      "deliveryWait": 3
+    },
+    {
+      "id": 4,
+      "pickupNode": 3,
+      "deliveryNode": 5,
+      "releaseTime": 0,
+      "pickupWait": 2,
+      "deliveryWait": 3
+    },
+    {
+      "id": 5,
+      "pickupNode": 19,
+      "deliveryNode": 13,
+      "releaseTime": 0,
+      "pickupWait": 2,
+      "deliveryWait": 3
+    },
+    {
+      "id": 6,
+      "pickupNode": 3,
+      "deliveryNode": 13,
+      "releaseTime": 0,
+      "pickupWait": 2,
+      "deliveryWait": 3
+    },
+    {
+      "id": 7,
+      "pickupNode": 3,
+      "deliveryNode": 13,
+      "releaseTime": 0,
+      "pickupWait": 2,
+      "deliveryWait": 3
+    },
+    {
+      "id": 8,
+      "pickupNode": 19,
+      "deliveryNode": 13,
+      "releaseTime": 0,
+      "pickupWait": 2,
+      "deliveryWait": 3
+    },
+    {
+      "id": 9,
+      "pickupNode": 14,
+      "deliveryNode": 13,
+      "releaseTime": 0,
+      "pickupWait": 2,
+      "deliveryWait": 3
+    },
+    {
+      "id": 10,
+      "pickupNode": 19,
+      "deliveryNode": 5,
+      "releaseTime": 0,
+      "pickupWait": 2,
+      "deliveryWait": 3
+    },
+    {
+      "id": 11,
+      "pickupNode": 3,
+      "deliveryNode": 13,
+      "releaseTime": 0,
+      "pickupWait": 2,
+      "deliveryWait": 3
+    },
+    {
+      "id": 12,
+      "pickupNode": 3,
+      "deliveryNode": 5,
+      "releaseTime": 0,
+      "pickupWait": 2,
+      "deliveryWait": 3
+    },
+    {
+      "id": 13,
+      "pickupNode": 19,
+      "deliveryNode": 5,
+      "releaseTime": 0,
+      "pickupWait": 2,
+      "deliveryWait": 3
+    },
+    {
+      "id": 14,
+      "pickupNode": 14,
+      "deliveryNode": 5,
+      "releaseTime": 0,
+      "pickupWait": 2,
+      "deliveryWait": 3
+    },
+    {
+      "id": 15,
+      "pickupNode": 3,
+      "deliveryNode": 5,
+      "releaseTime": 0,
+      "pickupWait": 2,
+      "deliveryWait": 3
+    },
+    {
+      "id": 16,
+      "pickupNode": 14,
+      "deliveryNode": 13,
+      "releaseTime": 0,
+      "pickupWait": 2,
+      "deliveryWait": 3
+    },
+    {
+      "id": 17,
+      "pickupNode": 14,
+      "deliveryNode": 5,
+      "releaseTime": 0,
+      "pickupWait": 2,
+      "deliveryWait": 3
+    },
+    {
+      "id": 18,
+      "pickupNode": 19,
+      "deliveryNode": 5,
+      "releaseTime": 0,
+      "pickupWait": 2,
+      "deliveryWait": 3
+    },
+    {
+      "id": 19,
+      "pickupNode": 14,
+      "deliveryNode": 13,
+      "releaseTime": 0,
+      "pickupWait": 2,
+      "deliveryWait": 3
+    },
+    {
+      "id": 20,
+      "pickupNode": 14,
+      "deliveryNode": 13,
+      "releaseTime": 0,
+      "pickupWait": 2,
+      "deliveryWait": 3
+    }
+  ],
+  "disturbances": [
+    {
+      "time": 23.5,
+      "type": "agent_failure",
+      "agent": 8,
+      "permanent": true
+    }
+  ]
+}

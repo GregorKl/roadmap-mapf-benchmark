@@ -1,0 +1,238 @@
+{
+  "formatVersion": "mapf-scenario-0.1",
+  "id": "grid4_S158_A14_T20_normal",
+  "seed": 158,
+  "type": "lifelong_pickdrop",
+  "agents": [
+    {
+      "id": 1,
+      "start": {
+        "road": 26,
+        "loc": 0
+      }
+    },
+    {
+      "id": 2,
+      "start": {
+        "road": 16,
+        "loc": 0
+      }
+    },
+    {
+      "id": 3,
+      "start": {
+        "road": 22,
+        "loc": 0
+      }
+    },
+    {
+      "id": 4,
+      "start": {
+        "road": 14,
+        "loc": 0
+      }
+    },
+    {
+      "id": 5,
+      "start": {
+        "road": -21,
+        "loc": 0
+      }
+    },
+    {
+      "id": 6,
+      "start": {
+        "road": 2,
+        "loc": 0
+      }
+    },
+    {
+      "id": 7,
+      "start": {
+        "road": 10,
+        "loc": 0
+      }
+    },
+    {
+      "id": 8,
+      "start": {
+        "road": 20,
+        "loc": 0
+      }
+    },
+    {
+      "id": 9,
+      "start": {
+        "road": -25,
+        "loc": 0
+      }
+    },
+    {
+      "id": 10,
+      "start": {
+        "road": 8,
+        "loc": 0
+      }
+    },
+    {
+      "id": 11,
+      "start": {
+        "road": 4,
+        "loc": 0
+      }
+    },
+    {
+      "id": 12,
+      "start": {
+        "road": -15,
+        "loc": 0
+      }
+    },
+    {
+      "id": 13,
+      "start": {
+        "road": -3,
+        "loc": 0
+      }
+    },
+    {
+      "id": 14,
+      "start": {
+        "road": -9,
+        "loc": 0
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": 1,
+      "pickupNode": 561,
+      "deliveryNode": 585,
+      "releaseTime": 0.0
+    },
+    {
+      "id": 2,
+      "pickupNode": 561,
+      "deliveryNode": 583,
+      "releaseTime": 0.0
+    },
+    {
+      "id": 3,
+      "pickupNode": 565,
+      "deliveryNode": 587,
+      "releaseTime": 0.0
+    },
+    {
+      "id": 4,
+      "pickupNode": 565,
+      "deliveryNode": 581,
+      "releaseTime": 0.0
+    },
+    {
+      "id": 5,
+      "pickupNode": 565,
+      "deliveryNode": 585,
+      "releaseTime": 0.0
+    },
+    {
+      "id": 6,
+      "pickupNode": 567,
+      "deliveryNode": 585,
+      "releaseTime": 0.0
+    },
+    {
+      "id": 7,
+      "pickupNode": 565,
+      "deliveryNode": 583,
+      "releaseTime": 0.0
+    },
+    {
+      "id": 8,
+      "pickupNode": 565,
+      "deliveryNode": 587,
+      "releaseTime": 0.0
+    },
+    {
+      "id": 9,
+      "pickupNode": 561,
+      "deliveryNode": 581,
+      "releaseTime": 0.0
+    },
+    {
+      "id": 10,
+      "pickupNode": 563,
+      "deliveryNode": 583,
+      "releaseTime": 0.0
+    },
+    {
+      "id": 11,
+      "pickupNode": 561,
+      "deliveryNode": 585,
+      "releaseTime": 0.0
+    },
+    {
+      "id": 12,
+      "pickupNode": 567,
+      "deliveryNode": 581,
+      "releaseTime": 0.0
+    },
+    {
+      "id": 13,
+      "pickupNode": 567,
+      "deliveryNode": 585,
+      "releaseTime": 0.0
+    },
+    {
+      "id": 14,
+      "pickupNode": 561,
+      "deliveryNode": 583,
+      "releaseTime": 0.0
+    },
+    {
+      "id": 15,
+      "pickupNode": 563,
+      "deliveryNode": 587,
+      "releaseTime": 0.0
+    },
+    {
+      "id": 16,
+      "pickupNode": 567,
+      "deliveryNode": 583,
+      "releaseTime": 0.0
+    },
+    {
+      "id": 17,
+      "pickupNode": 563,
+      "deliveryNode": 583,
+      "releaseTime": 0.0
+    },
+    {
+      "id": 18,
+      "pickupNode": 567,
+      "deliveryNode": 581,
+      "releaseTime": 0.0
+    },
+    {
+      "id": 19,
+      "pickupNode": 567,
+      "deliveryNode": 583,
+      "releaseTime": 0.0
+    },
+    {
+      "id": 20,
+      "pickupNode": 561,
+      "deliveryNode": 581,
+      "releaseTime": 0.0
+    }
+  ],
+  "disturbances": [],
+  "tasksStatus": "from_original_task_file",
+  "agentCount": 14,
+  "tasksSource": {
+    "file": "data/source_tasks/Grid4_RHCR_S158.txt",
+    "archiveEntry": "grid4/tasks_16/agents_14/grid_map4.rhcr.tasks.txt",
+    "format": "releaseStep pickupCell deliveryCell",
+    "cellToNode": "node = cell + 1",
+    "stepSeconds": 0.5
+  }
+}

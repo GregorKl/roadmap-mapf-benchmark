@@ -1,0 +1,178 @@
+{
+  "formatVersion": "mapf-scenario-0.1",
+  "id": "grid4_S2025_A1_T20_normal",
+  "type": "lifelong_pickdrop",
+  "seed": 2025,
+  "agents": [
+    {
+      "id": 1,
+      "start": {
+        "road": -501,
+        "loc": 0
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": 1,
+      "pickupNode": 63,
+      "deliveryNode": 76,
+      "releaseTime": 0,
+      "pickupWait": 0,
+      "deliveryWait": 0
+    },
+    {
+      "id": 2,
+      "pickupNode": 66,
+      "deliveryNode": 74,
+      "releaseTime": 0,
+      "pickupWait": 0,
+      "deliveryWait": 0
+    },
+    {
+      "id": 3,
+      "pickupNode": 66,
+      "deliveryNode": 76,
+      "releaseTime": 0,
+      "pickupWait": 0,
+      "deliveryWait": 0
+    },
+    {
+      "id": 4,
+      "pickupNode": 64,
+      "deliveryNode": 76,
+      "releaseTime": 0,
+      "pickupWait": 0,
+      "deliveryWait": 0
+    },
+    {
+      "id": 5,
+      "pickupNode": 64,
+      "deliveryNode": 74,
+      "releaseTime": 0,
+      "pickupWait": 0,
+      "deliveryWait": 0
+    },
+    {
+      "id": 6,
+      "pickupNode": 64,
+      "deliveryNode": 76,
+      "releaseTime": 0,
+      "pickupWait": 0,
+      "deliveryWait": 0
+    },
+    {
+      "id": 7,
+      "pickupNode": 65,
+      "deliveryNode": 74,
+      "releaseTime": 0,
+      "pickupWait": 0,
+      "deliveryWait": 0
+    },
+    {
+      "id": 8,
+      "pickupNode": 64,
+      "deliveryNode": 74,
+      "releaseTime": 0,
+      "pickupWait": 0,
+      "deliveryWait": 0
+    },
+    {
+      "id": 9,
+      "pickupNode": 66,
+      "deliveryNode": 73,
+      "releaseTime": 0,
+      "pickupWait": 0,
+      "deliveryWait": 0
+    },
+    {
+      "id": 10,
+      "pickupNode": 66,
+      "deliveryNode": 75,
+      "releaseTime": 0,
+      "pickupWait": 0,
+      "deliveryWait": 0
+    },
+    {
+      "id": 11,
+      "pickupNode": 64,
+      "deliveryNode": 75,
+      "releaseTime": 0,
+      "pickupWait": 0,
+      "deliveryWait": 0
+    },
+    {
+      "id": 12,
+      "pickupNode": 66,
+      "deliveryNode": 76,
+      "releaseTime": 0,
+      "pickupWait": 0,
+      "deliveryWait": 0
+    },
+    {
+      "id": 13,
+      "pickupNode": 63,
+      "deliveryNode": 73,
+      "releaseTime": 0,
+      "pickupWait": 0,
+      "deliveryWait": 0
+    },
+    {
+      "id": 14,
+      "pickupNode": 66,
+      "deliveryNode": 74,
+      "releaseTime": 0,
+      "pickupWait": 0,
+      "deliveryWait": 0
+    },
+    {
+      "id": 15,
+      "pickupNode": 63,
+      "deliveryNode": 73,
+      "releaseTime": 0,
+      "pickupWait": 0,
+      "deliveryWait": 0
+    },
+    {
+      "id": 16,
+      "pickupNode": 64,
+      "deliveryNode": 76,
+      "releaseTime": 0,
+      "pickupWait": 0,
+      "deliveryWait": 0
+    },
+    {
+      "id": 17,
+      "pickupNode": 65,
+      "deliveryNode": 76,
+      "releaseTime": 0,
+      "pickupWait": 0,
+      "deliveryWait": 0
+    },
+    {
+      "id": 18,
+      "pickupNode": 66,
+      "deliveryNode": 73,
+      "releaseTime": 0,
+      "pickupWait": 0,
+      "deliveryWait": 0
+    },
+    {
+      "id": 19,
+      "pickupNode": 64,
+      "deliveryNode": 76,
+      "releaseTime": 0,
+      "pickupWait": 0,
+      "deliveryWait": 0
+    },
+    {
+      "id": 20,
+      "pickupNode": 63,
+      "deliveryNode": 74,
+      "releaseTime": 0,
+      "pickupWait": 0,
+      "deliveryWait": 0
+    }
+  ],
+  "disturbances": []
+}

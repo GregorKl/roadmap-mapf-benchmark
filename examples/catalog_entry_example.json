@@ -1,0 +1,23 @@
+{
+  "id": "MyMethod_Msimp_A3",
+  "label": "My method - Msimp - 3 agents",
+  "scenarioId": "Msimp_A3_batch",
+  "collection": "batch-msimp",
+  "category": "batch",
+  "categoryLabel": "Batch MAPF",
+  "scenarioLabel": "Msimp - 3 agents",
+  "map": "data/maps/Msimp.json",
+  "mapId": "Msimp",
+  "mapLabel": "Msimp - Simple roadmap",
+  "scenario": "data/scenarios/Msimp_A3_batch.json",
+  "run": "data/runs/MyMethod_Msimp_A3.json",
+  "algorithm": "MyMethod",
+  "method": "MyMethod",
+  "configuration": "Fixed start-to-goal batch paths",
+  "variant": "batch",
+  "metrics": {
+    "makespan": null,
+    "status": "not_verified"
+  },
+  "localRunScript": "data/local/runs/MyMethod_Msimp_A3.js"
+}

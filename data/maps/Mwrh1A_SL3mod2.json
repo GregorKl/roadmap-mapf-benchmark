@@ -1,0 +1,1217 @@
+{
+  "worlds": [
+    {
+      "edges": [
+        {
+          "id": 5251,
+          "from": 3,
+          "to": 4,
+          "shape": [
+            [
+              "L",
+              4,
+              0,
+              4,
+              4
+            ]
+          ],
+          "twoway": true,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 2,
+          "from": 2,
+          "to": 1,
+          "shape": [
+            [
+              "L",
+              0,
+              4,
+              0,
+              0
+            ]
+          ],
+          "twoway": true,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 4,
+          "from": 4,
+          "to": 7,
+          "shape": [
+            [
+              "L",
+              4,
+              4,
+              8,
+              4
+            ]
+          ],
+          "twoway": true,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 5,
+          "from": 7,
+          "to": 6,
+          "shape": [
+            [
+              "L",
+              8,
+              4,
+              8,
+              2
+            ]
+          ],
+          "twoway": true,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 6,
+          "from": 7,
+          "to": 10,
+          "shape": [
+            [
+              "L",
+              8,
+              4,
+              12,
+              4
+            ]
+          ],
+          "twoway": true,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 10,
+          "from": 2,
+          "to": 31,
+          "shape": [
+            [
+              "L",
+              0,
+              4,
+              0,
+              10
+            ]
+          ],
+          "twoway": true,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 11,
+          "from": 9,
+          "to": 8,
+          "shape": [
+            [
+              "L",
+              8,
+              12,
+              8,
+              8
+            ]
+          ],
+          "twoway": true,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 12,
+          "from": 8,
+          "to": 5,
+          "shape": [
+            [
+              "L",
+              8,
+              8,
+              6,
+              8
+            ]
+          ],
+          "twoway": true,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 13,
+          "from": 8,
+          "to": 11,
+          "shape": [
+            [
+              "L",
+              8,
+              8,
+              12,
+              8
+            ]
+          ],
+          "twoway": true,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 14,
+          "from": 11,
+          "to": 10,
+          "shape": [
+            [
+              "L",
+              12,
+              8,
+              12,
+              4
+            ]
+          ],
+          "twoway": true,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 1137,
+          "from": 11,
+          "to": 37,
+          "shape": [
+            [
+              "L",
+              12,
+              8,
+              14.4,
+              8
+            ]
+          ],
+          "twoway": true,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 3818,
+          "from": 38,
+          "to": 18,
+          "shape": [
+            [
+              "L",
+              19.2,
+              8,
+              24,
+              8
+            ]
+          ],
+          "twoway": true,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 3741,
+          "from": 37,
+          "to": 41,
+          "shape": [
+            [
+              "L",
+              14.4,
+              8,
+              16,
+              8
+            ]
+          ],
+          "twoway": true,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 4142,
+          "from": 41,
+          "to": 42,
+          "shape": [
+            [
+              "L",
+              16,
+              8,
+              17.6,
+              8
+            ]
+          ],
+          "twoway": true,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 4238,
+          "from": 42,
+          "to": 38,
+          "shape": [
+            [
+              "L",
+              17.6,
+              8,
+              19.2,
+              8
+            ]
+          ],
+          "twoway": true,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 3739,
+          "from": 37,
+          "to": 39,
+          "shape": [
+            [
+              "L",
+              14.4,
+              8,
+              14.4,
+              9.5
+            ]
+          ],
+          "twoway": false,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 4038,
+          "from": 40,
+          "to": 38,
+          "shape": [
+            [
+              "L",
+              19.2,
+              9.5,
+              19.2,
+              8
+            ]
+          ],
+          "twoway": false,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 3943,
+          "from": 39,
+          "to": 43,
+          "shape": [
+            [
+              "L",
+              14.4,
+              9.5,
+              16,
+              9.5
+            ]
+          ],
+          "twoway": false,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 4344,
+          "from": 43,
+          "to": 44,
+          "shape": [
+            [
+              "L",
+              16,
+              9.5,
+              17.6,
+              9.5
+            ]
+          ],
+          "twoway": false,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 4440,
+          "from": 44,
+          "to": 40,
+          "shape": [
+            [
+              "L",
+              17.6,
+              9.5,
+              19.2,
+              9.5
+            ]
+          ],
+          "twoway": false,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 4341,
+          "from": 43,
+          "to": 41,
+          "shape": [
+            [
+              "L",
+              16,
+              9.5,
+              16,
+              8
+            ]
+          ],
+          "twoway": false,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 4442,
+          "from": 44,
+          "to": 42,
+          "shape": [
+            [
+              "L",
+              17.6,
+              9.5,
+              17.6,
+              8
+            ]
+          ],
+          "twoway": false,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 16,
+          "from": 18,
+          "to": 17,
+          "shape": [
+            [
+              "L",
+              24,
+              8,
+              24,
+              4
+            ]
+          ],
+          "twoway": true,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 17,
+          "from": 17,
+          "to": 15,
+          "shape": [
+            [
+              "L",
+              24,
+              4,
+              20,
+              4
+            ]
+          ],
+          "twoway": true,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 1045,
+          "from": 10,
+          "to": 45,
+          "shape": [
+            [
+              "L",
+              12,
+              4,
+              13.6,
+              4
+            ]
+          ],
+          "twoway": true,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 4615,
+          "from": 46,
+          "to": 15,
+          "shape": [
+            [
+              "L",
+              18.4,
+              4,
+              20,
+              4
+            ]
+          ],
+          "twoway": true,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 4547,
+          "from": 45,
+          "to": 47,
+          "shape": [
+            [
+              "L",
+              13.6,
+              4,
+              13.6,
+              5.5
+            ]
+          ],
+          "twoway": false,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 4846,
+          "from": 48,
+          "to": 46,
+          "shape": [
+            [
+              "L",
+              18.4,
+              5.5,
+              18.4,
+              4
+            ]
+          ],
+          "twoway": false,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 4549,
+          "from": 45,
+          "to": 49,
+          "shape": [
+            [
+              "L",
+              13.6,
+              4,
+              15.2,
+              4
+            ]
+          ],
+          "twoway": true,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 4950,
+          "from": 49,
+          "to": 50,
+          "shape": [
+            [
+              "L",
+              15.2,
+              4,
+              16.8,
+              4
+            ]
+          ],
+          "twoway": true,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 5046,
+          "from": 50,
+          "to": 46,
+          "shape": [
+            [
+              "L",
+              16.8,
+              4,
+              18.4,
+              4
+            ]
+          ],
+          "twoway": true,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 4751,
+          "from": 47,
+          "to": 51,
+          "shape": [
+            [
+              "L",
+              13.6,
+              5.5,
+              15.2,
+              5.5
+            ]
+          ],
+          "twoway": false,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 5152,
+          "from": 51,
+          "to": 52,
+          "shape": [
+            [
+              "L",
+              15.2,
+              5.5,
+              16.8,
+              5.5
+            ]
+          ],
+          "twoway": false,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 5248,
+          "from": 52,
+          "to": 48,
+          "shape": [
+            [
+              "L",
+              16.8,
+              5.5,
+              18.4,
+              5.5
+            ]
+          ],
+          "twoway": false,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 5149,
+          "from": 51,
+          "to": 49,
+          "shape": [
+            [
+              "L",
+              15.2,
+              5.5,
+              15.2,
+              4
+            ]
+          ],
+          "twoway": false,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 5250,
+          "from": 52,
+          "to": 50,
+          "shape": [
+            [
+              "L",
+              16.8,
+              5.5,
+              16.8,
+              4
+            ]
+          ],
+          "twoway": false,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 19,
+          "from": 15,
+          "to": 14,
+          "shape": [
+            [
+              "L",
+              20,
+              4,
+              20,
+              2
+            ]
+          ],
+          "twoway": true,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 20,
+          "from": 13,
+          "to": 12,
+          "shape": [
+            [
+              "L",
+              16,
+              2,
+              16,
+              0
+            ]
+          ],
+          "twoway": true,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 21,
+          "from": 12,
+          "to": 33,
+          "shape": [
+            [
+              "L",
+              16,
+              0,
+              14,
+              0
+            ]
+          ],
+          "twoway": true,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 22,
+          "from": 12,
+          "to": 16,
+          "shape": [
+            [
+              "L",
+              16,
+              0,
+              24,
+              0
+            ]
+          ],
+          "twoway": true,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 23,
+          "from": 16,
+          "to": 19,
+          "shape": [
+            [
+              "L",
+              24,
+              0,
+              28,
+              0
+            ]
+          ],
+          "twoway": true,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 24,
+          "from": 16,
+          "to": 17,
+          "shape": [
+            [
+              "L",
+              24,
+              0,
+              24,
+              4
+            ]
+          ],
+          "twoway": true,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 7,
+          "from": 20,
+          "to": 2,
+          "shape": [
+            [
+              "L",
+              1,
+              4,
+              0,
+              4
+            ]
+          ],
+          "twoway": true,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 8,
+          "from": 20,
+          "to": 21,
+          "shape": [
+            [
+              "L",
+              1,
+              4,
+              2,
+              4
+            ]
+          ],
+          "twoway": true,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 9,
+          "from": 21,
+          "to": 22,
+          "shape": [
+            [
+              "L",
+              2,
+              4,
+              3,
+              4
+            ]
+          ],
+          "twoway": true,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 26,
+          "from": 22,
+          "to": 4,
+          "shape": [
+            [
+              "L",
+              3,
+              4,
+              4,
+              4
+            ]
+          ],
+          "twoway": true,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 1,
+          "from": 29,
+          "to": 32,
+          "shape": [
+            [
+              "A",
+              22,
+              10,
+              2,
+              90,
+              -90
+            ]
+          ],
+          "twoway": true,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 3,
+          "from": 9,
+          "to": 23,
+          "shape": [
+            [
+              "L",
+              8,
+              12,
+              10,
+              12
+            ]
+          ],
+          "twoway": true,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 25,
+          "from": 23,
+          "to": 24,
+          "shape": [
+            [
+              "L",
+              10,
+              12,
+              12,
+              12
+            ]
+          ],
+          "twoway": true,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 27,
+          "from": 24,
+          "to": 25,
+          "shape": [
+            [
+              "L",
+              12,
+              12,
+              14,
+              12
+            ]
+          ],
+          "twoway": true,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 28,
+          "from": 25,
+          "to": 26,
+          "shape": [
+            [
+              "L",
+              14,
+              12,
+              16,
+              12
+            ]
+          ],
+          "twoway": true,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 29,
+          "from": 26,
+          "to": 27,
+          "shape": [
+            [
+              "L",
+              16,
+              12,
+              18,
+              12
+            ]
+          ],
+          "twoway": true,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 30,
+          "from": 27,
+          "to": 28,
+          "shape": [
+            [
+              "L",
+              18,
+              12,
+              20,
+              12
+            ]
+          ],
+          "twoway": true,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 31,
+          "from": 28,
+          "to": 29,
+          "shape": [
+            [
+              "L",
+              20,
+              12,
+              22,
+              12
+            ]
+          ],
+          "twoway": true,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 32,
+          "from": 30,
+          "to": 9,
+          "shape": [
+            [
+              "L",
+              2,
+              12,
+              8,
+              12
+            ]
+          ],
+          "twoway": true,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 33,
+          "from": 31,
+          "to": 30,
+          "shape": [
+            [
+              "A",
+              2,
+              10,
+              2,
+              180,
+              -90
+            ]
+          ],
+          "twoway": true,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 34,
+          "from": 32,
+          "to": 18,
+          "shape": [
+            [
+              "L",
+              24,
+              10,
+              24,
+              8
+            ]
+          ],
+          "twoway": true,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 35,
+          "from": 33,
+          "to": 34,
+          "shape": [
+            [
+              "A",
+              14,
+              2,
+              2,
+              -90,
+              -90
+            ]
+          ],
+          "twoway": true,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 36,
+          "from": 34,
+          "to": 10,
+          "shape": [
+            [
+              "L",
+              12,
+              2,
+              12,
+              4
+            ]
+          ],
+          "twoway": true,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 37,
+          "from": 4,
+          "to": 36,
+          "shape": [
+            [
+              "L",
+              4,
+              4,
+              3.999284,
+              5.0006227
+            ]
+          ],
+          "twoway": false,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 38,
+          "from": 35,
+          "to": 7,
+          "shape": [
+            [
+              "L",
+              7.999395,
+              5.0001607,
+              8,
+              4
+            ]
+          ],
+          "twoway": false,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        },
+        {
+          "id": 39,
+          "from": 36,
+          "to": 35,
+          "shape": [
+            [
+              "L",
+              3.999284,
+              5.0006227,
+              7.999395,
+              5.0001607
+            ]
+          ],
+          "twoway": false,
+          "reverse": false,
+          "max_speed": 0,
+          "lanes": 0
+        }
+      ],
+      "safe_locations": [
+        {
+          "id": 1,
+          "type": 2,
+          "road": 39,
+          "at": 0.8,
+          "entrance": 37,
+          "exit": 38,
+          "capacity": 0,
+          "virtual": true
+        },
+        {
+          "id": 2,
+          "type": 1,
+          "road": 4341,
+          "at": 0.5,
+          "entrance": 3739,
+          "exit": 4341,
+          "capacity": 1,
+          "virtual": false
+        },
+        {
+          "id": 3,
+          "type": 1,
+          "road": 4442,
+          "at": 0.5,
+          "entrance": 3739,
+          "exit": 4442,
+          "capacity": 1,
+          "virtual": false
+        },
+        {
+          "id": 4,
+          "type": 2,
+          "road": 4038,
+          "at": 0.5,
+          "entrance": 3739,
+          "exit": 4038,
+          "capacity": 2,
+          "virtual": false
+        },
+        {
+          "id": 5,
+          "type": 1,
+          "road": 5149,
+          "at": 0.5,
+          "entrance": 4547,
+          "exit": 5149,
+          "capacity": 1,
+          "virtual": false
+        },
+        {
+          "id": 6,
+          "type": 1,
+          "road": 5250,
+          "at": 0.5,
+          "entrance": 4547,
+          "exit": 5250,
+          "capacity": 1,
+          "virtual": false
+        },
+        {
+          "id": 7,
+          "type": 2,
+          "road": 4846,
+          "at": 0.5,
+          "entrance": 4547,
+          "exit": 4846,
+          "capacity": 2,
+          "virtual": false
+        }
+      ],
+      "nodes": [],
+      "roads": [],
+      "id": 0,
+      "backgroundImageFile": "",
+      "backgroundImageOrigin": [
+        0,
+        0
+      ],
+      "backgroundImageScale": 1
+    }
+  ],
+  "agvs": [],
+  "plans": [],
+  "settings": {
+    "start": 0,
+    "end": 0,
+    "step": 0.1
+  },
+  "tasks": [],
+  "stations": []
+}
