@@ -6,6 +6,48 @@ The included minimal example uses **the actual PSIPP plans** from the existing
 **format example, not a new algorithm or a new measured result**. The example
 is **not registered** in the catalog.
 
+## Quick import (recommended)
+
+Use the **standard-library-only** helper from the repository root. Start with
+an **independent run JSON produced by your algorithm**. The baseline ID tells
+the helper **which existing map and scenario to reuse**; it does *not* copy
+another solver's results, plans, or metrics.
+
+On Windows (where the Python launcher is `py`):
+
+```cmd
+py tools\add_run.py --run my_method_result.json --based-on Msimp_A3_PSIPP --id MyMethod_Msimp_A3 --dry-run
+```
+
+When validation passes and the preview is correct, omit `--dry-run`:
+
+```cmd
+py tools\add_run.py --run my_method_result.json --based-on Msimp_A3_PSIPP --id MyMethod_Msimp_A3
+```
+
+On other systems, replace `py` with `python` and use `/` in paths.
+The script checks the new result against the existing scenario and map,
+rejects duplicate IDs, copies the run to `data/runs/`, adds one new catalog
+record, and regenerates the **changed** offline JavaScript adapters. It does
+not change existing solver results. `run.metadata.solver` must name the actual
+method. Optionally add `--label "Readable name"` or `--configuration "..."`.
+
+Review your result in the local `index.html` first. Use the existing scenario
+row to compare the new method with earlier results. **Do not commit a test
+copy** of an existing solver as a new independent result. Scientific validity
+(e.g. collision freedom and compatible solver assumptions) requires separate
+verification; structural validation does not establish it.
+
+A quick consistency check after importing is:
+
+```cmd
+py tools\regenerate_local_js.py --check
+py tools\validate_run.py --catalog-entry MyMethod_Msimp_A3
+```
+
+The manual steps below remain as a more detailed explanation of the format.
+They can also be used for workflows needing custom handling.
+
 ## 1. Choose an existing input
 
 For a small, reproducible batch example:
