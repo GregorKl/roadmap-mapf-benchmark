@@ -6,6 +6,8 @@ The included minimal example uses **the actual PSIPP plans** from the existing
 **format example, not a new algorithm or a new measured result**. The example
 is **not registered** in the catalog.
 
+For an entirely **new roadmap and scenario**, start with [NEW_DATASET_GUIDE.md](NEW_DATASET_GUIDE.md) and `tools/add_dataset.py` instead.
+
 ## Quick import (recommended)
 
 Use the **standard-library-only** helper from the repository root. Start with
