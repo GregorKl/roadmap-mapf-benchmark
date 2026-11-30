@@ -1,0 +1,6 @@
+Instructions for GitHub Desktop:
+1. Unzip the package.
+2. Copy README.md and CHANGELOG.md to your local roadmap-mapf-benchmark root, replacing README.md.
+3. Delete README.txt from that local root (no longer needed).
+4. Review the Changes list in GitHub Desktop, commit, then Push origin.
+These files only change documentation; they do not affect the benchmark viewer or data.
