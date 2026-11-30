@@ -25127,7 +25127,7 @@
         "tSOC": 40.82,
         "tMKS": 13.54,
         "iterations": 5792,
-        "computationTimeMs": 250.0,
+        "computationTimeMs": 250,
         "status": "completed",
         "plannedAgents": 4,
         "totalAgents": 4,
@@ -25277,10 +25277,10 @@
       "configuration": "Fixed start-to-goal batch paths",
       "variant": "batch",
       "metrics": {
-        "makespan": 30.0,
+        "makespan": 30,
         "totalCost": 121.68707722810612,
         "tSOC": 121.69,
-        "tMKS": 30.0,
+        "tMKS": 30,
         "iterations": 5,
         "computationTimeMs": 0.2,
         "status": "completed",
@@ -25308,10 +25308,10 @@
       "configuration": "Published PSIPP/CTC metrics; PSIPP paths shown",
       "variant": "batch",
       "metrics": {
-        "makespan": 30.0,
+        "makespan": 30,
         "totalCost": 121.68707722810612,
         "tSOC": 121.31,
-        "tMKS": 30.0,
+        "tMKS": 30,
         "iterations": 5,
         "computationTimeMs": 0.11,
         "status": "completed",
@@ -25587,10 +25587,10 @@
       "configuration": "Selected start-to-goal batch case",
       "variant": "batch",
       "metrics": {
-        "makespan": 38.0,
+        "makespan": 38,
         "totalCost": 120.82842712474618,
         "tSOC": 120.82842712474618,
-        "tMKS": 38.0,
+        "tMKS": 38,
         "iterations": 5,
         "status": "completed",
         "plannedAgents": 5,
@@ -27177,10 +27177,10 @@
       "configuration": "Selected start-to-goal batch case",
       "variant": "batch",
       "metrics": {
-        "makespan": 30.0,
+        "makespan": 30,
         "totalCost": 65.6569,
         "tSOC": 65.6569,
-        "tMKS": 30.0,
+        "tMKS": 30,
         "iterations": 7619,
         "status": "completed",
         "plannedAgents": 3,
@@ -27188,6 +27188,31 @@
         "dataSource": "Original MATLAB result metrics and plans; no computation times"
       },
       "localRunScript": "data/local/runs/Mwrh1_ID0086_A3_CCBS.js"
+    },
+    {
+      "id": "DemoSquare_DemoStraightPaths",
+      "label": "DemoStraightPaths · 2 agents · synthetic example",
+      "scenarioId": "DemoSquare_A2_batch",
+      "collection": "demo-square",
+      "category": "batch",
+      "categoryLabel": "Batch MAPF",
+      "scenarioLabel": "DemoSquare · 2 agents",
+      "disturbanceLabel": "No disturbance",
+      "map": "data/maps/DemoSquare.json",
+      "mapId": "DemoSquare",
+      "mapLabel": "DemoSquare · synthetic 2×2 m",
+      "scenario": "data/scenarios/DemoSquare_A2_batch.json",
+      "run": "data/runs/DemoSquare_DemoStraightPaths.json",
+      "algorithm": "DemoStraightPaths",
+      "method": "DemoStraightPaths",
+      "configuration": "Hand-defined, synthetic paths; not a research result",
+      "variant": "batch",
+      "metrics": {
+        "status": "completed",
+        "makespan": 2,
+        "tMKS": 2
+      },
+      "localRunScript": "data/local/runs/DemoSquare_DemoStraightPaths.js"
     }
   ],
   "collections": [
@@ -27235,6 +27260,11 @@
       "id": "batch-mgame-selected",
       "label": "Mgame · selected batch scenarios",
       "description": "Six selected batch MAPF scenarios, three independently computed MATLAB implementations: PSIPP, PSIPPL, CCBS. One shared JSON map per scenario; MATLAB computation times excluded."
+    },
+    {
+      "id": "demo-square",
+      "label": "DemoSquare · synthetic test",
+      "description": "Small artificial square map with two nonintersecting agent paths; tests import and visualization only, not a research benchmark result."
     }
   ]
 }
