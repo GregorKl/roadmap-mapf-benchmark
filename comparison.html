@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparability · Roadmap MAPF Benchmark</title>
+<style>
+:root{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#172c3c;background:#eef3f6}*{box-sizing:border-box}body{margin:0}.wrap{max-width:950px;margin:auto;padding:30px 22px 65px}h1{font-size:29px;letter-spacing:-.9px;margin:20px 0 6px}h2{font-size:18px;margin:0 0 10px}p,li{line-height:1.6}a{color:#206183;text-decoration:none}a:hover{text-decoration:underline}.back{display:inline-block;background:white;border:1px solid #cadce6;padding:9px 13px;border-radius:8px;font-size:12px;font-weight:700}.intro{font-size:14px;color:#516c7d}.card{background:white;border:1px solid #d9e5ec;border-radius:12px;padding:21px 23px;margin:15px 0}.card p,.card li{font-size:13px}.note{font-size:12px;color:#657b89}
+</style></head><body><main class="wrap"><a class="back" href="index.html">← Back to benchmark</a>
+<h1>Are these MAPF results directly comparable?</h1>
+<p class="intro">The viewer displays method outputs side by side, but sharing a benchmark row or scenario identifier is not proof that the solvers faced identical planning problems.</p>
+<section class="card"><h2>What the comparison panel checks</h2>
+<p>For each displayed group, the overview reports whether the result records point to the <strong>same map JSON</strong> and <strong>same scenario JSON</strong>. It also shows how many tasks or fixed assignments each linked scenario contains, when available. These are provenance checks, not scientific equivalence tests.</p>
+<p><strong>Shared file path:</strong> the listed results reference the same canonical input file, but algorithms may interpret some settings differently. <strong>Different file paths:</strong> read the method-specific inputs before comparing performance. Different file paths also do not, on their own, prove that physical problems differ.</p></section>
+<section class="card"><h2>Additional checks before comparing metrics</h2>
+<ul>
+<li><strong>Map and rules:</strong> directed/bidirectional edges, node and edge IDs, geometry, turn and wait restrictions, and safe locations.</li>
+<li><strong>Agents and tasks:</strong> identical initial poses, task lists, release times, service times, allocation rules and stopping conditions. Equal task counts alone are insufficient.</li>
+<li><strong>Motion and collision assumptions:</strong> robot footprint, clearance, continuous versus discretized time, velocity, turning and collision handling.</li>
+<li><strong>Reported objectives:</strong> makespan, sum of costs, delivered tasks, success criteria, CPU-time accounting, machine/software configuration and time limits.</li>
+<li><strong>Data provenance:</strong> raw execution versus planned paths, approximations, reconstructed events, missing starts, incomplete solver runs and published-only metrics.</li>
+</ul>
+<p>For reproducibility, use the method-specific <strong>Input: Map JSON | Scenario JSON</strong> links and the <strong>Output: View JSON | Download JSON</strong> links in the results table.</p></section>
+<section class="card"><h2>Grid4: PSSIPL and RHCR–ECBS</h2>
+<p>Both datasets contain 19 task seeds and fleet sizes 1–20, with 20 pickup/delivery tasks per run, but the catalog points to different map and scenario JSON files. The map representations use different road rules and safe-location information; initial poses and task node identifiers also differ. Therefore, the paired results are an informative comparison of the documented experimental setups, <strong>not</strong> a strict identical-input competition.</p>
+<p>In particular, the RHCR dataset is based on discrete grid cells and a reported 0.5 s time step. PSSIPL has its own continuous-time roadmap assumptions. Their planning-time numbers are source- and implementation-specific; do not treat them as normalized algorithm benchmarks.</p>
+<p class="note">This statement is about the currently included source datasets. No unsupported physical or statistical equivalence is inferred from matching scenario IDs or equal task counts.</p></section>
+<section class="card"><h2>How contributors can improve comparability</h2>
+<p>For an independent method, the strongest baseline is to reuse the <em>same map and scenario JSON</em> unchanged and document any solver-specific interpretation. If its motion model requires an adapted map or its scenario inputs differ, register distinct files and explain the transformation. Do not silently relabel one method's inputs as another's.</p>
+<p>See <a href="contribute.html">Contribute results</a>, <a href="FORMAT.md">Data format</a>, and <a href="methods.html">Methods and references</a>.</p></section>
+</main></body></html>
