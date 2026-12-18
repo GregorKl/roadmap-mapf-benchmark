@@ -486,26 +486,35 @@ async function startup(){
   try{
     if(window.MAPF_DATA)embeddedBundle=window.MAPF_DATA;
     else if(embedded?.textContent.trim().startsWith('{'))embeddedBundle=JSON.parse(embedded.textContent);
-    if(!embeddedBundle?.catalog?.runs?.length)throw new Error('Embedded catalog is missing.');
-    showCatalog(embeddedBundle.catalog);
-    const requested=(new URLSearchParams(location.search).get('run') || (window.__initialRunId || (window.name.startsWith('run:') ? window.name.slice(4) : null)));
-    await pickScenario(embeddedBundle.catalog.runs.some(x=>x.id===requested)?requested:(embeddedBundle.catalog.default || embeddedBundle.catalog.runs[0].id));
-  }catch(err){console.error(err);el('loadStatus').textContent='Embedded catalog error: '+err.message}
+  }catch(err){console.warn('Embedded catalog unavailable:',err)}
+  let catalog=null;
   if(location.protocol==='http:'||location.protocol==='https:'){
     try{
       const res=await fetch('catalog.json',{cache:'no-store'});
       if(!res.ok)throw new Error('catalog.json unavailable');
-      const catalog=await res.json();
-      if(!Array.isArray(catalog.runs))throw new Error('Invalid catalog.json');
-      remoteCatalog=true;showCatalog(catalog);
-      const requested=(new URLSearchParams(location.search).get('run') || (window.__initialRunId || (window.name.startsWith('run:') ? window.name.slice(4) : null)));
-      await pickScenario(catalog.runs.some(x=>x.id===requested)?requested:(catalog.default || catalog.runs[0]?.id));
-    }catch(err){
-      console.warn(err);
-      remoteCatalog=false;
-      if(embeddedBundle?.catalog){showCatalog(embeddedBundle.catalog);const requested=(new URLSearchParams(location.search).get('run') || (window.__initialRunId || (window.name.startsWith('run:') ? window.name.slice(4) : null)));await pickScenario(embeddedBundle.catalog.runs.some(x=>x.id===requested)?requested:embeddedBundle.catalog.default)}
-      el('loadStatus').textContent='Online catalog unavailable; showing embedded runs.';
+      const online=await res.json();
+      if(!Array.isArray(online.runs)||!online.runs.length)throw new Error('Invalid catalog.json');
+      catalog=online;remoteCatalog=true;
+    }catch(err){console.warn('Online catalog unavailable:',err)}
+  }
+  if(!catalog){
+    if(!embeddedBundle?.catalog?.runs?.length){
+      el('loadStatus').textContent='Unable to load online or embedded catalog.';
+      return;
     }
+    catalog=embeddedBundle.catalog;remoteCatalog=false;
+  }
+  showCatalog(catalog);
+  const requested=(new URLSearchParams(location.search).get('run') || (window.__initialRunId || (window.name.startsWith('run:') ? window.name.slice(4) : null)));
+  const target=catalog.runs.some(x=>x.id===requested)?requested:(catalog.default || catalog.runs[0].id);
+  await pickScenario(target);
+  // A reachable catalog does not guarantee its selected files are reachable.
+  // If the initial online load fails, try the embedded version once.
+  if(remoteCatalog && lastSuccessfullyLoadedId!==target && embeddedBundle?.catalog?.runs?.length){
+    console.warn('Online result unavailable; trying embedded result.');
+    remoteCatalog=false;showCatalog(embeddedBundle.catalog);
+    const fallback=embeddedBundle.catalog.runs.some(x=>x.id===requested)?requested:(embeddedBundle.catalog.default || embeddedBundle.catalog.runs[0].id);
+    await pickScenario(fallback);
   }
 }
 startup();
