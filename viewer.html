@@ -64,12 +64,12 @@ function initialize(data){
   // Do not mutate current data until the minimal structure checks pass.
   let ids=new Set(data.map.worlds[0].edges.map(e=>Number(e.id)));
   for(const p of data.run.plans){if(!Array.isArray(p.timePlan) || !ids.has(Math.abs(Number(p.startRoad))) || p.timePlan.some(row=>!ids.has(Math.abs(Number(row[1])))))throw new Error('A plan references an edge missing from the map.');}
+  if(data.scenario){
+    if(!Array.isArray(data.scenario.agents)||!Array.isArray(data.scenario.tasks))throw new Error('Invalid scenario.json (missing agents/tasks).');
+    if(data.run.metadata?.scenarioId && data.scenario.id && data.run.metadata.scenarioId!==data.scenario.id)throw new Error('Scenario ID does not match the run.');
+  }
   playing=false;lastFrame=null;el('play').textContent='▶ Play';
   MAP=data.map.worlds[0];RUN=data.run;SCENARIO=data.scenario||null;M=RUN.metadata||{};TIME_UNIT=M.timeUnit==='step'?'step':'s';SOURCE_STEP_SECONDS=Number(M.sourceStepSeconds)||1;
-  if(SCENARIO){
-    if(!Array.isArray(SCENARIO.agents)||!Array.isArray(SCENARIO.tasks))throw new Error('Invalid scenario.json (missing agents/tasks).');
-    if(M.scenarioId && SCENARIO.id && M.scenarioId!==SCENARIO.id)throw new Error('Scenario ID does not match the run.');
-  }
   const hasPartial=isBatchRun() && M.outcome==='no_solution' && RUN.plans.length>0;
   el('showPartial').checked=false;el('partialLabel').hidden=!hasPartial;
   const noTrajectories=(isBatchRun()&&(RUN.plans.length===0 || (M.outcome==='no_solution'&&!el('showPartial').checked))) || (!isBatchRun()&&RUN.plans.length===0&&!(RUN.stateRuns||[]).length);
@@ -405,6 +405,9 @@ window.addEventListener('keydown',e=>{if(e.code==='Space'&&!['BUTTON','SELECT','
 // The catalog is a small manifest. On HTTP(S), JSON files are fetched on demand;
 // on file:// small generated JavaScript wrappers load the requested run without a server.
 let embeddedBundle=null, activeCatalog=null, remoteCatalog=false;
+// The select value has already changed when its change handler runs.
+// Track the last successfully displayed run independently for error recovery.
+let lastSuccessfullyLoadedId=null;
 const jsonCache=new Map();
 function showCatalog(catalog){
   activeCatalog=catalog;
@@ -445,7 +448,7 @@ async function getCatalogData(entry){
 async function pickScenario(id){
   const entry=(activeCatalog?.runs||[]).find(r=>r.id===id);
   if(!entry)return;
-  const prior=el('scenarioPick').value;
+  const prior=lastSuccessfullyLoadedId;
   try{
     el('scenarioPick').disabled=true;
     const data=await getCatalogData(entry);
@@ -457,9 +460,10 @@ async function pickScenario(id){
     const makespan=data.run.metadata?.makespan;
     const descriptor=entry.variant==='imported_path_log'?'imported discrete positions':entry.variant==='historical'?'historical saved plans':entry.variant==='normal'?'normal':entry.variant==='fail_no_replan'?'without replanning':'failure / replanning';
     el('scenarioInfo').textContent=`${entry.scenarioId||id} · ${entry.category==='batch'?(M.outcome==='no_solution'?'no full solution':`makespan ${formatMakespan(makespan)} s`):`makespan ${makespan==null?'unknown':formatMakespan(makespan)+(M.timeUnit==='step'?' steps':' s')}`} · ${entry.category==='batch'?'batch start–goal':descriptor}`;
+    lastSuccessfullyLoadedId=id;
   }catch(err){
     console.error(err);el('loadStatus').textContent='Error: '+err.message;
-    el('scenarioPick').value=prior;
+    el('scenarioPick').value=prior ?? '';
   }finally{el('scenarioPick').disabled=false;}
 }
 el('scenarioPick').addEventListener('change',e=>pickScenario(e.target.value));
@@ -474,6 +478,7 @@ el('loadData').onclick=async()=>{
       const option=document.createElement('option');option.value='custom';option.textContent='Custom files';el('scenarioPick').add(option);
     }
     el('scenarioPick').value='custom';
+    lastSuccessfullyLoadedId='custom';
     el('scenarioInfo').textContent='Loaded manually';el('pairedRun').hidden=true;el('runJsonLink').hidden=true;el('viewRunJsonLink').hidden=true;
     el('loadStatus').textContent=`Loaded: ${mf.name} + ${rf.name}`;
   }catch(err){el('loadStatus').textContent='Error: '+err.message;console.error(err)}
