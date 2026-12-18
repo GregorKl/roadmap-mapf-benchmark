@@ -95,7 +95,7 @@ if(comparisonRuns.length>1){
   const sameScenario=scenarioPaths.length===comparisonRuns.length && new Set(scenarioPaths).size===1;
   const info=node('div','compareInfo');
   info.append(node('b','','Input file comparison'));
-  info.append(node('div','compareLine','Map JSON: '+(mapPaths.length!==comparisonRuns.length?'some files missing':sameMap?'same file for all methods':'different files across methods')+' · Scenario JSON: '+(scenarioPaths.length!==comparisonRuns.length?'some files missing':sameScenario?'same file for all methods':'different files across methods'));
+  info.append(node('div','compareLine','Map JSON: '+(mapPaths.length!==comparisonRuns.length?'some files missing':sameMap?'same file for all methods':'different files across methods')+' · Scenario JSON: '+(scenarioPaths.length!==comparisonRuns.length?'some files missing':sameScenario?'same file for all methods':'different files across methods')));
   const taskCounts=comparisonRuns.map(r=>r.metrics?.totalTasks).filter(n=>Number.isFinite(Number(n))&&n!=null);
   if(taskCounts.length===comparisonRuns.length)info.append(node('div','compareLine','Reported task counts: '+taskCounts.join(' / ')+' (equal counts do not prove identical tasks).'));
   info.append(node('div','compareLine','This checks catalog file references only, not equivalent geometry, initial positions, robot footprints, traffic rules, solver settings or measurement conditions.'));
