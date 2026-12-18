@@ -64,12 +64,12 @@ function initialize(data){
   // Do not mutate current data until the minimal structure checks pass.
   let ids=new Set(data.map.worlds[0].edges.map(e=>Number(e.id)));
   for(const p of data.run.plans){if(!Array.isArray(p.timePlan) || !ids.has(Math.abs(Number(p.startRoad))) || p.timePlan.some(row=>!ids.has(Math.abs(Number(row[1])))))throw new Error('A plan references an edge missing from the map.');}
+  if(data.scenario){
+    if(!Array.isArray(data.scenario.agents)||!Array.isArray(data.scenario.tasks))throw new Error('Invalid scenario.json (missing agents/tasks).');
+    if(data.run.metadata?.scenarioId && data.scenario.id && data.run.metadata.scenarioId!==data.scenario.id)throw new Error('Scenario ID does not match the run.');
+  }
   playing=false;lastFrame=null;el('play').textContent='▶ Play';
   MAP=data.map.worlds[0];RUN=data.run;SCENARIO=data.scenario||null;M=RUN.metadata||{};TIME_UNIT=M.timeUnit==='step'?'step':'s';SOURCE_STEP_SECONDS=Number(M.sourceStepSeconds)||1;
-  if(SCENARIO){
-    if(!Array.isArray(SCENARIO.agents)||!Array.isArray(SCENARIO.tasks))throw new Error('Invalid scenario.json (missing agents/tasks).');
-    if(M.scenarioId && SCENARIO.id && M.scenarioId!==SCENARIO.id)throw new Error('Scenario ID does not match the run.');
-  }
   const hasPartial=isBatchRun() && M.outcome==='no_solution' && RUN.plans.length>0;
   el('showPartial').checked=false;el('partialLabel').hidden=!hasPartial;
   const noTrajectories=(isBatchRun()&&(RUN.plans.length===0 || (M.outcome==='no_solution'&&!el('showPartial').checked))) || (!isBatchRun()&&RUN.plans.length===0&&!(RUN.stateRuns||[]).length);
@@ -136,8 +136,6 @@ function initialize(data){
   const notice=el('runWarning');notice.hidden=!incomplete&&!M.dataLimitations&&M.outcome!=='no_solution'&&!(M.algorithm==='RHCR-ECBS'&&M.outcome==='failed');
   if(incomplete)notice.textContent=M.variant==='fail_no_replan'?`⚠ Failure without replanning: AGV8 stops permanently at 23.5 s. The animation continues showing original planned paths, NOT real execution. In real execution, robots approaching the blocked AGV8 would stop to avoid collision; without new plans they receive no further transport tasks. Some deliveries remain incomplete, so makespan = ∞.`:`⚠ Recovery run incomplete / simulation aborted: ${M.completedDeliveries??'?'} of ${M.tasks??'?'} deliveries completed. Saved plans are not a complete executable solution. Makespan = ∞.`;
   if(!incomplete && M.dataLimitations)notice.textContent='ℹ '+M.dataLimitations;
-  if(M.algorithm==='RHCR-ECBS' && M.outcome==='incomplete')notice.textContent=`⚠ RHCR incomplete: ${M.completedDeliveries??'?'} of ${M.tasks??'?'} deliveries recorded; simulation reached its 2000-step cap. Makespan for the full task set is not available.`;
-  if(M.algorithm==='RHCR-ECBS' && M.outcome==='failed')notice.textContent=`⚠ RHCR solver failed according to the source data. ${M.completedDeliveries==null?'No exported delivery trace.':M.completedDeliveries+' of '+M.tasks+' deliveries appear in the saved trace.'} This is not a successful complete planning run.`;
   if(M.algorithm==='RHCR-ECBS' && M.outcome==='incomplete')notice.textContent=`⚠ RHCR incomplete: ${M.completedDeliveries??'?'} of ${M.tasks??'?'} deliveries recorded; simulation reached its 2000-step cap. Makespan for the full task set is not available.`;
   if(M.algorithm==='RHCR-ECBS' && M.outcome==='failed')notice.textContent=`⚠ RHCR solver failed according to the source data. ${M.completedDeliveries==null?'No exported delivery trace.':M.completedDeliveries+' of '+M.tasks+' deliveries appear in the saved trace.'} This is not a successful complete planning run.`;
   if(isBatchRun()&&M.outcome==='no_solution')notice.textContent=`⚠ No complete MAPF solution found. Only ${M.plannedAgents||0} of ${M.agents} agent plans are available. The remaining agents are shown stationary at their start nodes; this is NOT an executable multi-agent solution. ${M.dataLimitations||''}`;
@@ -405,6 +403,9 @@ window.addEventListener('keydown',e=>{if(e.code==='Space'&&!['BUTTON','SELECT','
 // The catalog is a small manifest. On HTTP(S), JSON files are fetched on demand;
 // on file:// small generated JavaScript wrappers load the requested run without a server.
 let embeddedBundle=null, activeCatalog=null, remoteCatalog=false;
+// The select value has already changed when its change handler runs.
+// Track the last successfully displayed run independently for error recovery.
+let lastSuccessfullyLoadedId=null;
 const jsonCache=new Map();
 function showCatalog(catalog){
   activeCatalog=catalog;
@@ -445,7 +446,7 @@ async function getCatalogData(entry){
 async function pickScenario(id){
   const entry=(activeCatalog?.runs||[]).find(r=>r.id===id);
   if(!entry)return;
-  const prior=el('scenarioPick').value;
+  const prior=lastSuccessfullyLoadedId;
   try{
     el('scenarioPick').disabled=true;
     const data=await getCatalogData(entry);
@@ -457,9 +458,10 @@ async function pickScenario(id){
     const makespan=data.run.metadata?.makespan;
     const descriptor=entry.variant==='imported_path_log'?'imported discrete positions':entry.variant==='historical'?'historical saved plans':entry.variant==='normal'?'normal':entry.variant==='fail_no_replan'?'without replanning':'failure / replanning';
     el('scenarioInfo').textContent=`${entry.scenarioId||id} · ${entry.category==='batch'?(M.outcome==='no_solution'?'no full solution':`makespan ${formatMakespan(makespan)} s`):`makespan ${makespan==null?'unknown':formatMakespan(makespan)+(M.timeUnit==='step'?' steps':' s')}`} · ${entry.category==='batch'?'batch start–goal':descriptor}`;
+    lastSuccessfullyLoadedId=id;
   }catch(err){
     console.error(err);el('loadStatus').textContent='Error: '+err.message;
-    el('scenarioPick').value=prior;
+    el('scenarioPick').value=prior ?? '';
   }finally{el('scenarioPick').disabled=false;}
 }
 el('scenarioPick').addEventListener('change',e=>pickScenario(e.target.value));
@@ -474,6 +476,7 @@ el('loadData').onclick=async()=>{
       const option=document.createElement('option');option.value='custom';option.textContent='Custom files';el('scenarioPick').add(option);
     }
     el('scenarioPick').value='custom';
+    lastSuccessfullyLoadedId='custom';
     el('scenarioInfo').textContent='Loaded manually';el('pairedRun').hidden=true;el('runJsonLink').hidden=true;el('viewRunJsonLink').hidden=true;
     el('loadStatus').textContent=`Loaded: ${mf.name} + ${rf.name}`;
   }catch(err){el('loadStatus').textContent='Error: '+err.message;console.error(err)}
@@ -483,26 +486,35 @@ async function startup(){
   try{
     if(window.MAPF_DATA)embeddedBundle=window.MAPF_DATA;
     else if(embedded?.textContent.trim().startsWith('{'))embeddedBundle=JSON.parse(embedded.textContent);
-    if(!embeddedBundle?.catalog?.runs?.length)throw new Error('Embedded catalog is missing.');
-    showCatalog(embeddedBundle.catalog);
-    const requested=(new URLSearchParams(location.search).get('run') || (window.__initialRunId || (window.name.startsWith('run:') ? window.name.slice(4) : null)));
-    await pickScenario(embeddedBundle.catalog.runs.some(x=>x.id===requested)?requested:(embeddedBundle.catalog.default || embeddedBundle.catalog.runs[0].id));
-  }catch(err){console.error(err);el('loadStatus').textContent='Embedded catalog error: '+err.message}
+  }catch(err){console.warn('Embedded catalog unavailable:',err)}
+  let catalog=null;
   if(location.protocol==='http:'||location.protocol==='https:'){
     try{
       const res=await fetch('catalog.json',{cache:'no-store'});
       if(!res.ok)throw new Error('catalog.json unavailable');
-      const catalog=await res.json();
-      if(!Array.isArray(catalog.runs))throw new Error('Invalid catalog.json');
-      remoteCatalog=true;showCatalog(catalog);
-      const requested=(new URLSearchParams(location.search).get('run') || (window.__initialRunId || (window.name.startsWith('run:') ? window.name.slice(4) : null)));
-      await pickScenario(catalog.runs.some(x=>x.id===requested)?requested:(catalog.default || catalog.runs[0]?.id));
-    }catch(err){
-      console.warn(err);
-      remoteCatalog=false;
-      if(embeddedBundle?.catalog){showCatalog(embeddedBundle.catalog);const requested=(new URLSearchParams(location.search).get('run') || (window.__initialRunId || (window.name.startsWith('run:') ? window.name.slice(4) : null)));await pickScenario(embeddedBundle.catalog.runs.some(x=>x.id===requested)?requested:embeddedBundle.catalog.default)}
-      el('loadStatus').textContent='Online catalog unavailable; showing embedded runs.';
+      const online=await res.json();
+      if(!Array.isArray(online.runs)||!online.runs.length)throw new Error('Invalid catalog.json');
+      catalog=online;remoteCatalog=true;
+    }catch(err){console.warn('Online catalog unavailable:',err)}
+  }
+  if(!catalog){
+    if(!embeddedBundle?.catalog?.runs?.length){
+      el('loadStatus').textContent='Unable to load online or embedded catalog.';
+      return;
     }
+    catalog=embeddedBundle.catalog;remoteCatalog=false;
+  }
+  showCatalog(catalog);
+  const requested=(new URLSearchParams(location.search).get('run') || (window.__initialRunId || (window.name.startsWith('run:') ? window.name.slice(4) : null)));
+  const target=catalog.runs.some(x=>x.id===requested)?requested:(catalog.default || catalog.runs[0].id);
+  await pickScenario(target);
+  // A reachable catalog does not guarantee its selected files are reachable.
+  // If the initial online load fails, try the embedded version once.
+  if(remoteCatalog && lastSuccessfullyLoadedId!==target && embeddedBundle?.catalog?.runs?.length){
+    console.warn('Online result unavailable; trying embedded result.');
+    remoteCatalog=false;showCatalog(embeddedBundle.catalog);
+    const fallback=embeddedBundle.catalog.runs.some(x=>x.id===requested)?requested:(embeddedBundle.catalog.default || embeddedBundle.catalog.runs[0].id);
+    await pickScenario(fallback);
   }
 }
 startup();
