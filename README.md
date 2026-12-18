@@ -1,6 +1,8 @@
 # Roadmap MAPF Benchmark
 
 **[Open the interactive benchmark](https://gregorkl.github.io/roadmap-mapf-benchmark/)** · [Methods and references](https://gregorkl.github.io/roadmap-mapf-benchmark/methods.html) · [Data format](FORMAT.md)
+**[Preview v1.12 (development branch)](https://raw.githack.com/GregorKl/roadmap-mapf-benchmark/preview-v1.12/index.html)** — temporary browser preview of changes before merging to `main`. This uses a third-party HTML proxy (raw.githack.com), not the official GitHub Pages site. You may need to confirm the destination on first visit. The `preview-v1.12` alias is synchronized from `feature/v1.12-fixes` when changes are ready for review; the public site remains unchanged.
+
 
 An interactive collection of **multi-agent path finding (MAPF)** scenarios and solutions on roadmaps. The benchmark includes **batch MAPF**, **lifelong pickup-and-delivery planning**, and **recovery after unexpected agent failures**. Visitors can compare method results, animate time-stamped paths, inspect scenarios, and download JSON data.
 
