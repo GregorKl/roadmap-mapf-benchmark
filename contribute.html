@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contribute results · Roadmap MAPF Benchmark</title>
+<style>
+:root{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#172c3c;background:#eef3f6}
+*{box-sizing:border-box}body{margin:0}.wrap{max-width:950px;margin:auto;padding:30px 22px 65px}
+a{color:#206183;text-decoration:none}a:hover{text-decoration:underline}h1{font-size:29px;letter-spacing:-.9px;margin:20px 0 6px}
+p,li{line-height:1.6}.intro{font-size:14px;color:#516c7d}.back,.pill{display:inline-block;background:white;border:1px solid #cadce6;padding:9px 13px;border-radius:8px;font-size:12px;font-weight:700}
+.card{background:#fff;border:1px solid #d9e5ec;border-radius:12px;padding:20px 23px;margin:15px 0}
+.card h2{font-size:18px;margin:0 0 9px}.card p{font-size:13px;margin:8px 0}
+pre{background:#f1f5f8;border:1px solid #d9e4ea;padding:12px;border-radius:8px;overflow-x:auto;font-size:12px;line-height:1.5}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.foot{font-size:12px;color:#657b89}
+</style></head>
+<body><main class="wrap"><a class="back" href="index.html">← Back to benchmark</a>
+<h1>Contribute MAPF results</h1>
+<p class="intro">The benchmark accepts independently produced MAPF solutions as versioned JSON files. Contributions are currently made through GitHub, <strong>not</strong> by uploading results to this website. The import tools use Python's standard library.</p>
+<section class="card"><h2>1. A new solver for an existing scenario</h2>
+<p>Reuse the original map and scenario. Supply your algorithm's actual <code>run.json</code> (routes, outcome, and reported metrics). Use <code>--based-on</code> only to select the inputs: it does not copy another solver's results.</p>
+<pre>python tools/add_run.py --run my_run.json --based-on Msimp_A3_PSIPP --id MyMethod_Msimp_A3 --dry-run</pre>
+<p>Inspect the validation report, then run the same command without <code>--dry-run</code> on your contribution branch.</p>
+<div class="links"><a class="pill" href="https://github.com/GregorKl/roadmap-mapf-benchmark/blob/main/examples/IMPORT_GUIDE.md" target="_blank" rel="noopener">Full instructions ↗</a><a class="pill" href="https://github.com/GregorKl/roadmap-mapf-benchmark/blob/main/examples/minimal_batch_run.json" target="_blank" rel="noopener">Example run JSON ↗</a></div></section>
+<section class="card"><h2>2. A new roadmap and scenario</h2>
+<p>Supply three files: <code>map.json</code> (geometry), <code>scenario.json</code> (problem inputs) and <code>run.json</code> (one genuine solver output). Start with a dry run:</p>
+<pre>python tools/add_dataset.py --map my_map.json --scenario my_scenario.json --run my_run.json --id MyMethod_MyMap_A4 --collection my-map-study --collection-label "My map study" --category batch --dry-run</pre>
+<p>After checking the preview, import into a separate Git branch. Further methods solving the same inputs can use <code>add_run.py</code>.</p>
+<div class="links"><a class="pill" href="https://github.com/GregorKl/roadmap-mapf-benchmark/blob/main/examples/NEW_DATASET_GUIDE.md" target="_blank" rel="noopener">New dataset guide ↗</a><a class="pill" href="comparison.html">Comparison assumptions ↗</a></div></section>
+<section class="card"><h2>3. Validate, document, propose</h2>
+<p>Before proposing a result, run:</p>
+<pre>python tools/validate_run.py --catalog-entry MyMethod_MyMap_A4
+python tools/regenerate_local_js.py --check</pre>
+<p>Replace the example ID with your actual catalog entry. Check playback in the viewer. Document the solver version, hardware, runtime measurement, robot dimensions, permitted moves, collision model, timing conventions, safe-location rules and any source-data limitations. Never invent missing performance numbers.</p>
+<p>Structural validation is not a collision-free certificate, and a shared scenario ID does not imply identical physical assumptions. Make a Pull Request so the original inputs, method output and claimed metrics can be reviewed.</p>
+<div class="links"><a class="pill" href="https://github.com/GregorKl/roadmap-mapf-benchmark" target="_blank" rel="noopener">Open GitHub repository ↗</a><a class="pill" href="https://github.com/GregorKl/roadmap-mapf-benchmark/pulls" target="_blank" rel="noopener">Pull requests ↗</a><a class="pill" href="https://github.com/GregorKl/roadmap-mapf-benchmark/blob/main/FORMAT.md" target="_blank" rel="noopener">JSON format ↗</a></div></section>
+<p class="foot">The benchmark is an archive and visual comparator, not an online execution or automatic solver-ranking service. Confirm the right to redistribute contributed data before publishing.</p>
+</main></body></html>
