@@ -19,7 +19,7 @@ An interactive collection of **multi-agent path finding (MAPF)** scenarios and s
 
 A **Lifelong MAPF — Prescribed Delivery Order** category is reserved for future additions; no results are currently included.
 
-Results do not always share identical road topology, safe-location rules, robot footprints or solver assumptions. The comparison panel reports shared or distinct input **file references**; this is not a scientific equivalence certification. See the [comparability guide](comparison.html) and method-specific notes before making numerical comparisons.
+Results do not always share identical road topology, safe-location rules, robot footprints or solver assumptions. Inspect method-specific input files and notes before making numerical comparisons; see the [comparability guide](comparison.html) for details.
 
 ## Getting started
 
