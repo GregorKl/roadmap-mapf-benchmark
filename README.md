@@ -1,12 +1,10 @@
 # Roadmap MAPF Benchmark
 
 **[Open the interactive benchmark](https://gregorkl.github.io/roadmap-mapf-benchmark/)** · [Methods and references](https://gregorkl.github.io/roadmap-mapf-benchmark/methods.html) · [Data format](FORMAT.md)
-**[Preview v1.12 (development branch)](https://raw.githack.com/GregorKl/roadmap-mapf-benchmark/preview-v1.12/index.html)** — temporary browser preview of changes before merging to `main`. This uses a third-party HTML proxy (raw.githack.com), not the official GitHub Pages site. You may need to confirm the destination on first visit. The `preview-v1.12` alias is synchronized from `feature/v1.12-fixes` when changes are ready for review; the public site remains unchanged.
-
 
 An interactive collection of **multi-agent path finding (MAPF)** scenarios and solutions on roadmaps. The benchmark includes **batch MAPF**, **lifelong pickup-and-delivery planning**, and **recovery after unexpected agent failures**. Visitors can compare method results, animate time-stamped paths, inspect scenarios, and download JSON data.
 
-**Dataset version:** v1.09 · **866 runs** · **812 distinct input scenarios**. The browser viewer is a static website requiring no account or installation.
+**Dataset version:** v1.09 (data) · **Web interface:** v1.13 in development · **866 runs** · **812 distinct input scenarios**. The browser viewer is a static website requiring no account or installation.
 
 ## Benchmark collections
 
@@ -21,7 +19,7 @@ An interactive collection of **multi-agent path finding (MAPF)** scenarios and s
 
 A **Lifelong MAPF — Prescribed Delivery Order** category is reserved for future additions; no results are currently included.
 
-Results do not always share identical road topology, safe-location rules, robot footprints or solver assumptions. Consult method- and run-specific notes before making numerical comparisons.
+Results do not always share identical road topology, safe-location rules, robot footprints or solver assumptions. The comparison panel reports shared or distinct input **file references**; this is not a scientific equivalence certification. See the [comparability guide](comparison.html) and method-specific notes before making numerical comparisons.
 
 ## Getting started
 
@@ -44,6 +42,8 @@ The benchmark separates **problem inputs** from **method outputs**, allowing mul
 The original Grid4 RHCR task-input lists used to reconstruct scenario inputs are under `data/source_tasks/`. The detailed exchange specification is in [FORMAT.md](FORMAT.md).
 
 ## Contributing a new method
+
+Start with the [contribution workflow](contribute.html) and read the [comparability guide](comparison.html) before reporting cross-method conclusions.
 
 A new algorithm can reuse an existing **map and input scenario** and provide its own **run JSON**. Import is currently file-based, not a browser upload.
 
