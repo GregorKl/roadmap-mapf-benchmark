@@ -138,8 +138,6 @@ function initialize(data){
   if(!incomplete && M.dataLimitations)notice.textContent='ℹ '+M.dataLimitations;
   if(M.algorithm==='RHCR-ECBS' && M.outcome==='incomplete')notice.textContent=`⚠ RHCR incomplete: ${M.completedDeliveries??'?'} of ${M.tasks??'?'} deliveries recorded; simulation reached its 2000-step cap. Makespan for the full task set is not available.`;
   if(M.algorithm==='RHCR-ECBS' && M.outcome==='failed')notice.textContent=`⚠ RHCR solver failed according to the source data. ${M.completedDeliveries==null?'No exported delivery trace.':M.completedDeliveries+' of '+M.tasks+' deliveries appear in the saved trace.'} This is not a successful complete planning run.`;
-  if(M.algorithm==='RHCR-ECBS' && M.outcome==='incomplete')notice.textContent=`⚠ RHCR incomplete: ${M.completedDeliveries??'?'} of ${M.tasks??'?'} deliveries recorded; simulation reached its 2000-step cap. Makespan for the full task set is not available.`;
-  if(M.algorithm==='RHCR-ECBS' && M.outcome==='failed')notice.textContent=`⚠ RHCR solver failed according to the source data. ${M.completedDeliveries==null?'No exported delivery trace.':M.completedDeliveries+' of '+M.tasks+' deliveries appear in the saved trace.'} This is not a successful complete planning run.`;
   if(isBatchRun()&&M.outcome==='no_solution')notice.textContent=`⚠ No complete MAPF solution found. Only ${M.plannedAgents||0} of ${M.agents} agent plans are available. The remaining agents are shown stationary at their start nodes; this is NOT an executable multi-agent solution. ${M.dataLimitations||''}`;
   if(uncertainSince.size){
     const agents=[...uncertainSince.keys()].sort((a,b)=>a-b);
