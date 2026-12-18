@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contribute a result · Roadmap MAPF Benchmark</title>
+<style>
+:root{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#172c3c;background:#eef3f6}
+*{box-sizing:border-box}body{margin:0}.wrap{max-width:920px;margin:auto;padding:28px 22px 65px}
+a{color:#206183;text-decoration:none}a:hover{text-decoration:underline}h1{font-size:29px;letter-spacing:-.8px;margin:20px 0 7px}h2{font-size:18px;margin:0 0 10px}
+p,li{line-height:1.55}.intro{font-size:14px;color:#516c7d;max-width:750px;margin:0 0 20px}
+.back,.pill{display:inline-block;background:white;border:1px solid #cadce6;padding:9px 13px;border-radius:8px;font-size:12px;font-weight:700}
+.pill.primary{color:#fff;background:#235c7b;border-color:#235c7b}
+.card{background:white;border:1px solid #d9e5ec;border-radius:12px;padding:20px 23px;margin:13px 0}
+.card p,.card li{font-size:13px}.card ol{padding-left:22px;margin-bottom:0}.card li{margin:7px 0}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.kicker{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#56788e;font-weight:700;margin-bottom:8px}
+.small{font-size:12px;color:#607787}.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+pre{background:#f1f5f8;border:1px solid #d9e4ea;padding:12px;border-radius:8px;overflow-x:auto;font-size:12px;line-height:1.5}
+details{margin-top:14px;border:1px solid #dce5eb;background:#f8fafb;border-radius:9px;padding:12px 14px}summary{cursor:pointer;font-size:13px;font-weight:700}details p{font-size:12px}
+@media(max-width:650px){.cards{grid-template-columns:1fr}.wrap{padding:18px 12px 40px}.card{padding:17px}}
+</style></head>
+<body><main class="wrap"><a class="back" href="index.html">← Back to benchmark</a>
+<h1>Contribute your MAPF results</h1>
+<p class="intro">Have you solved a MAPF problem using your own algorithm? You can add the solution to this benchmark so others can inspect the trajectories and compare results. <strong>You run your algorithm on your computer</strong>; this website displays submitted data but does not run solvers or accept direct uploads.</p>
+
+<section class="card">
+<h2>Start with one of these two options</h2>
+<div class="cards">
+<div><div class="kicker">Option A · easiest to compare</div><h2>Use an existing benchmark problem</h2>
+<p>Choose a scenario already on this site, run your algorithm on the same input, and provide <strong>one result file: <code>run.json</code></strong>. It must contain your own computed paths, not a copy of an existing method's output.</p>
+<div class="links"><a class="pill" href="data/maps/Msimp.json" target="_blank" rel="noopener">Example map ↗</a><a class="pill" href="data/scenarios/Msimp_A3_batch.json" target="_blank" rel="noopener">Example scenario ↗</a></div>
+</div>
+<div><div class="kicker">Option B · new problem</div><h2>Use your own roadmap</h2>
+<p>Supply <strong>three files</strong>: <code>map.json</code> (road network), <code>scenario.json</code> (agents and tasks), and <code>run.json</code> (your algorithm's paths and results).</p>
+<p class="small">All files must follow the benchmark's documented JSON format.</p>
+<div class="links"><a class="pill" href="examples/NEW_DATASET_GUIDE.md">New dataset guide ↗</a></div>
+</div>
+</div>
+</section>
+
+<section class="card"><h2>What do you actually need to do?</h2>
+<ol>
+<li><strong>Choose a problem.</strong> Use an existing scenario (Option A) or your own map and scenario (Option B).</li>
+<li><strong>Run your algorithm externally.</strong> Save the planned paths, success/failure status and available metrics. Convert the result to the benchmark's <code>run.json</code> format. If the problem is new, also convert its map and scenario.</li>
+<li><strong>Describe the experiment.</strong> State the method and version, main movement/collision assumptions, how runtime was measured, and any missing or reconstructed data.</li>
+<li><strong>Submit through GitHub.</strong> Add the files in a separate branch and open a Pull Request for review. The maintainers review the files before they appear on the public site.</li>
+</ol>
+<p><strong>Unsure whether your output is compatible?</strong> Discuss it first rather than converting a large dataset. A small sample and a description of its format are enough to start the discussion.</p>
+<div class="links"><a class="pill primary" href="https://github.com/GregorKl/roadmap-mapf-benchmark/issues/new" target="_blank" rel="noopener">Discuss a contribution on GitHub ↗</a><a class="pill" href="https://github.com/GregorKl/roadmap-mapf-benchmark/pulls" target="_blank" rel="noopener">Open a Pull Request ↗</a></div>
+</section>
+
+<section class="card"><h2>Example: what is a result file?</h2>
+<p>The map describes <em>where agents may move</em>; the scenario says <em>where they start and what they must do</em>; the run records <em>how your solver planned their movements</em>. The run file must include time-stamped paths in the roadmap representation.</p>
+<p><strong>Ready-made format example:</strong> <a href="examples/minimal_batch_run.json" target="_blank" rel="noopener">minimal_batch_run.json ↗</a>. It contains an existing PSIPP result solely to illustrate the expected structure; it is <strong>not</strong> a new independent algorithm result.</p>
+<p class="small">The import scripts check the structure and register the files. They cannot automatically convert arbitrary solver logs or certify that the solution is collision-free.</p>
+<details><summary>Technical instructions for contributors who already have JSON files</summary>
+<p><strong>Option A:</strong> preview your result against an existing map and scenario:</p>
+<pre>python tools/add_run.py --run my_run.json --based-on Msimp_A3_PSIPP --id MyMethod_Msimp_A3 --dry-run</pre>
+<p><strong>Option B:</strong> preview a new map, scenario and solver output:</p>
+<pre>python tools/add_dataset.py --map my_map.json --scenario my_scenario.json --run my_run.json --id MyMethod_MyMap_A4 --collection my-map-study --collection-label "My map study" --category batch --dry-run</pre>
+<p>After successful validation, follow the linked guides to import in your development branch, regenerate offline files, and open a Pull Request.</p>
+<div class="links"><a class="pill" href="examples/IMPORT_GUIDE.md">Existing scenario: detailed guide ↗</a><a class="pill" href="examples/NEW_DATASET_GUIDE.md">New dataset: detailed guide ↗</a><a class="pill" href="FORMAT.md">Full JSON specification ↗</a></div>
+</details></section>
+<p class="small">Please only contribute data you are permitted to share. Structural validation does not establish scientifically equivalent solver conditions.</p>
+</main></body></html>
