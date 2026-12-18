@@ -4,7 +4,7 @@
 
 An interactive collection of **multi-agent path finding (MAPF)** scenarios and solutions on roadmaps. The benchmark includes **batch MAPF**, **lifelong pickup-and-delivery planning**, and **recovery after unexpected agent failures**. Visitors can compare method results, animate time-stamped paths, inspect scenarios, and download JSON data.
 
-**Dataset version:** v1.09 (data) · **Web interface:** v1.13 in development · **866 runs** · **812 distinct input scenarios**. The browser viewer is a static website requiring no account or installation.
+**Dataset version:** v1.09 (data) · **Web interface:** v1.13 · **866 runs** · **812 distinct input scenarios**. The browser viewer is a static website requiring no account or installation.
 
 ## Benchmark collections
 
